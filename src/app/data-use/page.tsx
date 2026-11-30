@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { CONTACT_HREF, ISSUES_HREF } from '../../lib/site-constants'
+import { CONTACT_HREF } from '../../lib/site-constants'
 
 export const metadata: Metadata = {
   title: 'Data use for organisations',
@@ -113,18 +113,17 @@ export default function DataUsePage() {
         <div className="section">
           <h2>Ask about data use</h2>
           <p className="muted" style={{ marginTop: 0, lineHeight: 1.75 }}>
-            Use the existing public contact form — the same form used for corrections — and start your message
+            Use the contact form — the same private form used for corrections — and start your message
             with “Data use enquiry”, followed by your organisation, the format you are interested in (report,
             custom research, or data files), the period or jurisdiction you need, and how you would use the
-            data. GitHub Issues is also available for public questions. There is no separate sales desk and no
-            committed response time yet.
+            data. Form submissions are not published: they are received privately by HEI, so commercial
+            enquiries do not need to be posted in public. Please do not use GitHub Issues for data-use or
+            commercial enquiries; Issues is kept for public, technical discussion of the open repository and
+            the site itself. There is no separate sales desk and no committed response time yet.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             <a className="btn btn-primary" href={CONTACT_HREF} target="_blank" rel="noreferrer">
               Open contact form
-            </a>
-            <a className="btn" href={ISSUES_HREF} target="_blank" rel="noreferrer">
-              Open GitHub issues
             </a>
             <a className="btn" href="/stats/annual/">
               See annual statistics
