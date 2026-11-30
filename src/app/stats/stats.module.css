@@ -521,3 +521,11 @@
     grid-template-columns: 1fr;
   }
 }
+
+.scopePanel {
+  padding: 20px 22px;
+}
+
+.scopePanel p + p {
+  margin-top: 10px;
+}
