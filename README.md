@@ -8,6 +8,8 @@ Its focus is on exchange identity, operating status, major lifecycle events, arc
 ## Links
 
 - **Live site**: https://hei.badjoke-lab.com/
+- **Statistics**: https://hei.badjoke-lab.com/stats/
+- **Annual statistics**: https://hei.badjoke-lab.com/stats/annual/
 - **Methodology**: https://hei.badjoke-lab.com/methodology/
 - **Contact / Corrections**: https://docs.google.com/forms/d/e/1FAIpQLSf6NGsKIaGUzeGWUAyphOsv0XN3eSBebsASj_0g-qtZtNamWw/viewform
 - **Donate**: https://hei.badjoke-lab.com/donate/
@@ -58,6 +60,9 @@ HEI begins with these public pages:
   - identity, facts, timeline, URL handling, and supporting records
 - **Methodology**
   - how HEI defines, classifies, and presents records
+- **Statistics**
+  - registry snapshot, coverage, and historical distributions
+  - the annual statistics page breaks the same recorded registry down by year
 - **About**
   - what HEI is, why it exists, and what it does not try to be
 - **Donate**
