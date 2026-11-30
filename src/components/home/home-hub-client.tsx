@@ -136,6 +136,7 @@ export default function HomeHubClient({ entities, summary, archiveCoverage }: Pr
           <div className="hero-actions">
             <Link className="btn btn-primary" href={deadHref}>Browse Dead</Link>
             <Link className="btn" href={activeHref}>Browse Active</Link>
+            <Link className="btn" href="/stats/annual/">Annual statistics</Link>
           </div>
         </div>
       </section>
