@@ -588,6 +588,31 @@ export default function StatsPage() {
         </div>
       </section>
 
+      <section className={`panel ${styles.scopePanel}`} aria-label="Scope and how to read these statistics">
+        <div className={styles.panelHead}>
+          <h3>Scope &amp; how to read these numbers</h3>
+          <p>
+            Every figure on this page is computed from the reviewed records in the HEI canonical
+            registry only: {snapshot.totals.total_entities} exchange entities,{' '}
+            {snapshot.totals.total_events} timeline events, and {snapshot.totals.total_evidence}{' '}
+            evidence records, as of the snapshot generated {formatDate(snapshot.generated_at)}.
+            The registry is an evidence-based historical record assembled by this project; it is
+            not a census of every crypto exchange that has ever existed, and inclusion depends on
+            the project&apos;s review and evidence criteria.
+          </p>
+          <p>
+            Percentages are shares of the recorded registry population named in each panel, not
+            market shares, trading-volume shares, or estimates for the wider exchange market.
+            Fields are incomplete by design and the gaps are shown rather than hidden: for
+            example, a launch date is recorded for{' '}
+            {snapshot.coverage.date_known.find((item) => item.key === 'launch_date_known')?.note ??
+              'only part of the registry'}
+            , so date-based distributions describe dated records only. See{' '}
+            <Link href="/methodology">Methodology</Link> for definitions and evidence rules.
+          </p>
+        </div>
+      </section>
+
       <section className="panel summary-strip">
         <SummaryTile label="Total entities" value={String(snapshot.totals.total_entities)} hint="entity-level registry count" />
         <SummaryTile label="Dead-side" value={String(snapshot.totals.dead_side_total)} hint="dead · merged · acquired · rebranded" />
