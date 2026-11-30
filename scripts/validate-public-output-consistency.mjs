@@ -218,7 +218,7 @@ for (const [label, count] of [['Total records', expected.total],['Dead-side', ex
 const sitemap = readOut('sitemap.xml')
 const sitemapLocations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1])
 const incidentPageSize = 25
-const englishStaticRouteCount = 15
+const englishStaticRouteCount = 16
 const japaneseStaticRouteCount = 12
 const incidentPaginationRouteCount = Math.max(Math.ceil(expected.incidents / incidentPageSize) - 1, 0)
 const expectedSitemapCount = entities.length + englishStaticRouteCount + japaneseStaticRouteCount + incidentPaginationRouteCount
