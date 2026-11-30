@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/methodology/`, lastModified: registryLastModified, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE_URL}/about/`, lastModified: registryLastModified, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/donate/`, lastModified: registryLastModified, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${SITE_URL}/data-use/`, lastModified: registryLastModified, changeFrequency: 'monthly', priority: 0.5 },
   ]
 
   const incidentPaginationRoutes: MetadataRoute.Sitemap = Array.from(

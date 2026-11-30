@@ -1,12 +1,33 @@
 {
   "version": 1,
   "layers": {
-    "registry": ["/", "/dead/", "/active/"],
-    "research": ["/explore/", "/compare/"],
-    "analysis": ["/stats/", "/stats/annual/", "/quality/"],
-    "change": ["/updates/", "/incidents/", "/monthly/"],
-    "trust": ["/methodology/", "/about/"],
-    "support": ["/donate/"]
+    "registry": [
+      "/",
+      "/dead/",
+      "/active/"
+    ],
+    "research": [
+      "/explore/",
+      "/compare/"
+    ],
+    "analysis": [
+      "/stats/",
+      "/stats/annual/",
+      "/quality/"
+    ],
+    "change": [
+      "/updates/",
+      "/incidents/",
+      "/monthly/"
+    ],
+    "trust": [
+      "/methodology/",
+      "/about/"
+    ],
+    "support": [
+      "/donate/",
+      "/data-use/"
+    ]
   },
   "header_routes": [
     "/",
@@ -37,16 +58,53 @@
   ],
   "header_internal_route_limit": 11,
   "contextual_edges": [
-    ["/explore/", "/compare/"],
-    ["/compare/", "/explore/"],
-    ["/stats/", "/quality/"],
-    ["/quality/", "/stats/"],
-    ["/updates/", "/incidents/"],
-    ["/updates/", "/monthly/"],
-    ["/incidents/", "/updates/"],
-    ["/incidents/", "/monthly/"],
-    ["/monthly/", "/incidents/"],
-    ["/monthly/", "/updates/"],
-    ["/stats/", "/stats/annual/"]
+    [
+      "/explore/",
+      "/compare/"
+    ],
+    [
+      "/compare/",
+      "/explore/"
+    ],
+    [
+      "/stats/",
+      "/quality/"
+    ],
+    [
+      "/quality/",
+      "/stats/"
+    ],
+    [
+      "/updates/",
+      "/incidents/"
+    ],
+    [
+      "/updates/",
+      "/monthly/"
+    ],
+    [
+      "/incidents/",
+      "/updates/"
+    ],
+    [
+      "/incidents/",
+      "/monthly/"
+    ],
+    [
+      "/monthly/",
+      "/incidents/"
+    ],
+    [
+      "/monthly/",
+      "/updates/"
+    ],
+    [
+      "/stats/",
+      "/stats/annual/"
+    ],
+    [
+      "/about/",
+      "/data-use/"
+    ]
   ]
 }
