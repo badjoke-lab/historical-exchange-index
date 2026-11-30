@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: DetailPageProps): Promise<Met
       title: 'Entry not found',
       description: 'No exchange record exists for this slug yet.',
       alternates: {
-        canonical: `/exchange/${slug}`,
+        canonical: `/exchange/${slug}/`,
       },
     }
   }
@@ -99,7 +99,7 @@ export async function generateMetadata({ params }: DetailPageProps): Promise<Met
   const statusLabel = getStatusLabel(entity.status)
   const description = buildMetadataDescription(entity)
   const title = `${entity.canonical_name} — ${statusLabel} crypto exchange record`
-  const url = `/exchange/${entity.slug}`
+  const url = `/exchange/${entity.slug}/`
 
   return {
     title,
@@ -147,7 +147,7 @@ export default async function ExchangeDetailPage({ params }: DetailPageProps) {
 
   const { entity, events, evidence, relatedEntities, prefersArchive } = detail
   const isDeadSide = DEAD_SIDE.has(entity.status)
-  const canonicalUrl = `${SITE_URL}/exchange/${entity.slug}`
+  const canonicalUrl = `${SITE_URL}/exchange/${entity.slug}/`
   const pageDescription = buildMetadataDescription(entity)
   const jsonLd = {
     '@context': 'https://schema.org',
