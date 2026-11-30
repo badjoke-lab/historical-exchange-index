@@ -108,8 +108,7 @@ function expectedUrls(publicEntities, publicEvents) {
   const incidentPageUrls = incidentPaginationRoutes(publicEvents).map((route) => `${origin}${route}`)
   const entityUrls = publicEntities.records.map((entity) => `${origin}/exchange/${entity.slug}/`)
   const japaneseStaticUrls = JAPANESE_STATIC_ROUTES.map((route) => `${origin}${route}`)
-  const japaneseEntityUrls = publicEntities.records.map((entity) => `${origin}/ja/exchange/${entity.slug}/`)
-  return [...staticUrls, ...incidentPageUrls, ...entityUrls, ...japaneseStaticUrls, ...japaneseEntityUrls]
+  return [...staticUrls, ...incidentPageUrls, ...entityUrls, ...japaneseStaticUrls]
 }
 
 function sorted(values) {
@@ -198,11 +197,11 @@ export function auditSitemapCanonicalRoutes(outDir = defaultOutDir) {
   }
 
   const japaneseEntityUrls = actual.filter((url) => new URL(url).pathname.startsWith('/ja/exchange/'))
-  if (japaneseEntityUrls.length !== publicEntities.records.length) {
+  if (japaneseEntityUrls.length !== 0) {
     findings.push({
-      type: 'japanese_entity_route_count_mismatch',
+      type: 'japanese_entity_routes_unexpectedly_in_sitemap',
       sitemap_entity_routes: japaneseEntityUrls.length,
-      public_entities: publicEntities.records.length,
+      urls: japaneseEntityUrls,
     })
   }
 
@@ -247,8 +246,6 @@ function runSelfTest() {
       `${origin}/exchange/alpha/`,
       `${origin}/exchange/beta/`,
       ...JAPANESE_STATIC_ROUTES.map((route) => `${origin}${route}`),
-      `${origin}/ja/exchange/alpha/`,
-      `${origin}/ja/exchange/beta/`,
     ]
     fs.writeFileSync(path.join(outDir, 'sitemap.xml'), `<urlset>${urls.map((url) => `<url><loc>${url}</loc></url>`).join('')}</urlset>`)
     fs.writeFileSync(path.join(outDir, '_redirects'), [
@@ -277,10 +274,11 @@ if (process.argv.includes('--self-test')) {
   runSelfTest()
 } else {
   const result = auditSitemapCanonicalRoutes()
-  console.log(`Sitemap route audit: ${result.sitemapUrlCount} URLs = ${result.staticRouteCount} English static + ${result.incidentPaginationRouteCount} incident pagination + ${result.japaneseStaticRouteCount} Japanese static + ${result.publicEntityCount * 2} bilingual exchange routes.`)
+  console.log(`Sitemap route audit: ${result.sitemapUrlCount} URLs = ${result.staticRouteCount} English static + ${result.incidentPaginationRouteCount} incident pagination + ${result.japaneseStaticRouteCount} Japanese static + ${result.publicEntityCount} English exchange routes.`)
   if (result.findings.length > 0) {
     for (const finding of result.findings) console.error(JSON.stringify(finding))
     throw new Error(`sitemap and canonical route audit found ${result.findings.length} findings`)
   }
   console.log('Sitemap and canonical route audit passed with 0 findings.')
 }
+

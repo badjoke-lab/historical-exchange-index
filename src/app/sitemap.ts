@@ -72,18 +72,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: pathname === '/ja/' ? 0.9 : pathname === '/ja/donate/' ? 0.4 : 0.7,
   }))
 
-  const japaneseEntityRoutes: MetadataRoute.Sitemap = entities.map((entity) => ({
-    url: `${SITE_URL}/ja/exchange/${entity.slug}/`,
-    lastModified: entity.last_verified_at ? new Date(`${entity.last_verified_at}T00:00:00.000Z`) : registryLastModified,
-    changeFrequency: 'monthly',
-    priority: 0.7,
-  }))
-
   return [
     ...staticRoutes,
     ...incidentPaginationRoutes,
     ...entityRoutes,
     ...japaneseStaticRoutes,
-    ...japaneseEntityRoutes,
   ]
 }
