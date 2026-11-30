@@ -573,6 +573,7 @@ export default function StatsPage() {
           </div>
 
           <div className={styles.headerActions}>
+            <Link className="btn" href="/stats/annual">Annual statistics</Link>
             <Link className="btn" href="/methodology">Methodology</Link>
             <a className="btn btn-primary" href={CONTACT_HREF} target="_blank" rel="noreferrer">
               Submit correction

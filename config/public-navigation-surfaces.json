@@ -3,7 +3,7 @@
   "layers": {
     "registry": ["/", "/dead/", "/active/"],
     "research": ["/explore/", "/compare/"],
-    "analysis": ["/stats/", "/quality/"],
+    "analysis": ["/stats/", "/stats/annual/", "/quality/"],
     "change": ["/updates/", "/incidents/", "/monthly/"],
     "trust": ["/methodology/", "/about/"],
     "support": ["/donate/"]
@@ -46,6 +46,7 @@
     ["/incidents/", "/updates/"],
     ["/incidents/", "/monthly/"],
     ["/monthly/", "/incidents/"],
-    ["/monthly/", "/updates/"]
+    ["/monthly/", "/updates/"],
+    ["/stats/", "/stats/annual/"]
   ]
 }
