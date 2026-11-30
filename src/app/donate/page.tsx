@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     'Support Historical Exchange Index record verification, archive checks, corrections, public data, and long-term maintenance.',
   alternates: {
-    canonical: '/donate',
+    canonical: '/donate/',
     languages: {
       en: '/donate/',
       ja: '/ja/donate/',

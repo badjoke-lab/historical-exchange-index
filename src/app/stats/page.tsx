@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description:
     'Snapshot, coverage, and historical distributions across the Historical Exchange Index registry.',
   alternates: {
-    canonical: '/stats',
+    canonical: '/stats/',
   },
 }
 
