@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     'How Historical Exchange Index defines crypto exchange records, status, death reasons, evidence reliability, URL handling, and uncertainty.',
   alternates: {
-    canonical: '/methodology',
+    canonical: '/methodology/',
   },
 }
 
