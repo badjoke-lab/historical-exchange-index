@@ -145,6 +145,20 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="panel longform-panel">
+        <div className="section" style={{ borderTop: 'none', paddingTop: 0 }}>
+          <h4>Data use for organisations</h4>
+          <p className="muted" style={{ margin: '0 0 12px', lineHeight: 1.75 }}>
+            Organisations that need HEI data in bulk or in report form — periodic reports, custom research, or
+            documented CSV/JSON data files — can read the data-use page for formats, coverage, missing-data
+            handling, and how to ask. The public registry stays free.
+          </p>
+          <a className="btn" href="/data-use/">
+            Data use for organisations
+          </a>
+        </div>
+      </section>
+
       <section className="callout">
         HEI favors durable records over noise. Records can be incomplete, approximate, or revised. Always verify
         important claims with the linked sources when possible.
