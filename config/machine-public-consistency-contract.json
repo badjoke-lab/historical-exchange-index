@@ -29,7 +29,7 @@
     "/ai.txt"
   ],
   "sitemap": {
-    "static_route_count": 14,
+    "static_route_count": 15,
     "query_variants_allowed": false,
     "feeds_in_page_sitemap": false,
     "explorer_base_route_exact_count": 1,

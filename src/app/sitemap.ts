@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/explore/`, lastModified: registryLastModified, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/compare/`, lastModified: registryLastModified, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/stats/`, lastModified: registryLastModified, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/stats/annual/`, lastModified: registryLastModified, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${SITE_URL}/quality/`, lastModified: registryLastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/updates/`, lastModified: registryLastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/incidents/`, lastModified: registryLastModified, changeFrequency: 'weekly', priority: 0.8 },
