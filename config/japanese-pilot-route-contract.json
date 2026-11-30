@@ -27,7 +27,7 @@
   },
   "sitemap": {
     "include_static_routes": true,
-    "include_all_reviewed_exchange_routes": true,
+    "include_all_reviewed_exchange_routes": false,
     "exclude_query_variants": true
   },
   "fallback": {

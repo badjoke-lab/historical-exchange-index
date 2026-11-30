@@ -221,8 +221,8 @@ const incidentPageSize = 25
 const englishStaticRouteCount = 14
 const japaneseStaticRouteCount = 12
 const incidentPaginationRouteCount = Math.max(Math.ceil(expected.incidents / incidentPageSize) - 1, 0)
-const expectedSitemapCount = entities.length * 2 + englishStaticRouteCount + japaneseStaticRouteCount + incidentPaginationRouteCount
-assert(sitemapLocations.length === expectedSitemapCount, `bilingual sitemap URL count mismatch: ${sitemapLocations.length} != ${expectedSitemapCount}`)
+const expectedSitemapCount = entities.length + englishStaticRouteCount + japaneseStaticRouteCount + incidentPaginationRouteCount
+assert(sitemapLocations.length === expectedSitemapCount, `sitemap URL count mismatch: ${sitemapLocations.length} != ${expectedSitemapCount}`)
 assert(sitemapLocations.includes(`${origin}/explore/`), 'sitemap is missing /explore/')
 assert(sitemapLocations.includes(`${origin}/compare/`), 'sitemap is missing /compare/')
 assert(sitemapLocations.includes(`${origin}/incidents/binance-2026-security-breach/`), 'sitemap is missing Binance historical case report')
@@ -237,8 +237,8 @@ for (let pageNumber = 2; pageNumber <= incidentPaginationRouteCount + 1; pageNum
 }
 for (const entity of entities) {
   assert(sitemapLocations.includes(`${origin}/exchange/${entity.slug}/`), `sitemap missing English dossier ${entity.slug}`)
-  assert(sitemapLocations.includes(`${origin}/ja/exchange/${entity.slug}/`), `sitemap missing Japanese dossier ${entity.slug}`)
 }
+assert(!sitemapLocations.some((url) => url.includes('/ja/exchange/')), 'sitemap includes Japanese dossier routes')
 assert(!sitemap.includes('/all/'), 'sitemap includes obsolete /all/ route')
 assert(!sitemap.includes('/registry/'), 'sitemap includes obsolete /registry/ route')
 assert(!sitemap.includes('/exchanges/'), 'sitemap includes obsolete /exchanges/ route')
@@ -249,4 +249,5 @@ const redirects = readOut('_redirects')
 for (const obsolete of ['/index.html','/all','/registry','/exchanges']) assert(redirects.includes(`${obsolete} / 301`), `_redirects is missing ${obsolete}`)
 for (const obsoleteDir of ['all','registry','exchanges']) assert(!fs.existsSync(path.join(outDir, obsoleteDir, 'index.html')), `obsolete route output still exists: /${obsoleteDir}/`)
 
-console.log(`Validated bilingual public output: ${expected.total} entities, ${expected.events} events, ${expected.evidence} evidence, ${expectedSitemapCount} sitemap routes (${incidentPaginationRouteCount} paginated incident routes), bilingual dossier coverage, and dictionary-backed headings.`)
+console.log(`Validated bilingual public output: ${expected.total} entities, ${expected.events} events, ${expected.evidence} evidence, ${expectedSitemapCount} sitemap routes (${incidentPaginationRouteCount} paginated incident routes), English dossier sitemap coverage with Japanese static routes, and dictionary-backed headings.`)
+

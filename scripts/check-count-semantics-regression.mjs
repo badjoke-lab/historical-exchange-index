@@ -189,10 +189,9 @@ assert(new Set(locations).size === locations.length, 'sitemap contains duplicate
 const englishEntityLocations = locations.filter((location) => new URL(location).pathname.startsWith('/exchange/'))
 const japaneseEntityLocations = locations.filter((location) => new URL(location).pathname.startsWith('/ja/exchange/'))
 assert(englishEntityLocations.length === expected.entities, `English sitemap entity route count mismatch: ${englishEntityLocations.length}`)
-assert(japaneseEntityLocations.length === expected.entities, `Japanese sitemap entity route count mismatch: ${japaneseEntityLocations.length}`)
+assert(japaneseEntityLocations.length === 0, `Japanese sitemap entity route count mismatch: ${japaneseEntityLocations.length}`)
 for (const entity of projectedEntities) {
   assert(englishEntityLocations.includes(`https://hei.badjoke-lab.com/exchange/${entity.slug}/`), `English sitemap missing entity route: ${entity.slug}`)
-  assert(japaneseEntityLocations.includes(`https://hei.badjoke-lab.com/ja/exchange/${entity.slug}/`), `Japanese sitemap missing entity route: ${entity.slug}`)
 }
 
 const report = {
@@ -240,3 +239,4 @@ if (outputArg) {
 console.log(`Count semantics regression: ${expected.entities} entities, ${expected.events} events, ${expected.evidence} evidence`)
 console.log(`Reviewed bundles: ${reviewedBundles.length} total, ${newEntityBundles.length} new entities, ${repairBundles.length} repairs`)
 console.log(`Built bilingual routes: ${englishDetailPages} English + ${japaneseDetailPages} Japanese exchange pages; ${englishEntityLocations.length} English + ${japaneseEntityLocations.length} Japanese sitemap dossier routes`)
+
