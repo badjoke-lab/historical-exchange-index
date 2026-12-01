@@ -17580,6 +17580,36 @@
     "notes": "Used for historical original-domain preservation."
   },
   {
+    "id": "hei_src_261043",
+    "exchange_id": "hei_ex_000011",
+    "event_id": "hei_ev_000400",
+    "source_type": "official_statement",
+    "title": "Bybit Security Incident: Timeline of Events and FAQs",
+    "url": "https://www.bybit.com/en/learn/this-week-in-bybit/bybit-security-incident-timeline",
+    "publisher": "Bybit",
+    "published_at": "2025-03-03",
+    "archived_url": "https://web.archive.org/web/*/https://www.bybit.com/en/learn/this-week-in-bybit/bybit-security-incident-timeline",
+    "accessed_at": "2026-12-02",
+    "reliability": "high",
+    "claim_scope": "event",
+    "notes": "Exchange first-party chronology, affected wallet/asset breakdown, stated USD 1.46B incident loss and operational response."
+  },
+  {
+    "id": "hei_src_261044",
+    "exchange_id": "hei_ex_000011",
+    "event_id": "hei_ev_000400",
+    "source_type": "regulatory_notice",
+    "title": "North Korea Responsible for $1.5 Billion Bybit Hack",
+    "url": "https://www.fbi.gov/investigate/cyber/alerts/2025/north-korea-responsible-for-1-5-billion-bybit-hack",
+    "publisher": "Federal Bureau of Investigation",
+    "published_at": "2025-02-26",
+    "archived_url": "https://web.archive.org/web/*/https://www.fbi.gov/investigate/cyber/alerts/2025/north-korea-responsible-for-1-5-billion-bybit-hack",
+    "accessed_at": "2026-12-02",
+    "reliability": "high",
+    "claim_scope": "event",
+    "notes": "US FBI primary attribution and historical approximately USD 1.5B figure; attribution applies to the Bybit theft, not automatically to Binance's separate 2026 case."
+  },
+  {
     "id": "hei_src_blast_winddown_bladeswap_theblock_20261002",
     "exchange_id": "hei_ex_000400",
     "event_id": "hei_ev_blast_winddown_bladeswap_20261002",
