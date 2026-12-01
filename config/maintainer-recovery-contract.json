@@ -8,7 +8,7 @@
   "reviewed_counts": {
     "entities": 1075,
     "events": 1164,
-    "evidence": 4162
+    "evidence": 4164
   },
   "authoritative_paths": {
     "agent_instructions": "AGENTS.md",

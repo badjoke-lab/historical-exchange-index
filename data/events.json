@@ -3995,7 +3995,7 @@
     "event_type": "hack",
     "event_date": "2025-02-21",
     "title": "Bybit suffered a record-scale Ethereum wallet hack",
-    "description": "Bybit suffered a record-scale Ethereum wallet hack in February 2025, with reports estimating about USD 1.4-1.5 billion stolen from a cold-wallet transfer/signing process while the exchange continued operating globally.",
+    "description": "Bybit suffered a record-scale Ethereum wallet hack in February 2025, with reports estimating about USD 1.4-1.5 billion stolen from a cold-wallet transfer/signing process while the exchange continued operating globally. Bybit's first-party reconstruction reports 401,347 ETH, 90,375 stETH, 15,000 cmETH and 8,000 mETH, together valued at approximately USD 1.46 billion on the incident date. The FBI attributed the theft to North Korean TraderTraitor actors.",
     "confidence": "high",
     "impact_level": "critical",
     "event_status_effect": "limited",
