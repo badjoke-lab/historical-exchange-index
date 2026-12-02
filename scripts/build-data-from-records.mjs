@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { applyReviewedEntityCorrections } from './lib/entity-corrections.mjs';
+import { buildBundleEntityIdMap } from './lib/reviewed-bundle-aggregation.mjs';
 
 const ROOT = process.cwd();
 const RECORD_DIR = path.join(ROOT, 'records', 'exchanges');
 const DATA_DIR = path.join(ROOT, 'data');
+const CONTRACT_PATH = path.join(ROOT, 'config', 'maintainer-recovery-contract.json');
 
 function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
@@ -72,6 +74,25 @@ const recordEntries = listRecordFiles().map((filePath) => ({
 const correctedEntities = applyReviewedEntityCorrections(entities, recordEntries);
 const correctedEntityById = new Map(correctedEntities.map((entity) => [entity.id, entity]));
 
+// Apply the same reviewed identity resolution used by the aggregation layer
+// (buildBundleEntityIdMap): a bundle whose entity resolves to an existing
+// canonical entity is a repair bundle for that entity, not a new entity.
+const entityIdMap = buildBundleEntityIdMap(entities, recordEntries);
+const foldedBundles = [];
+for (const { fileName, bundle } of recordEntries) {
+  if (bundle.entity_correction || !bundle.entity) continue;
+  const resolvedId = entityIdMap.get(bundle.entity.id);
+  if (resolvedId && resolvedId !== bundle.entity.id) {
+    foldedBundles.push({ fileName, sourceId: bundle.entity.id, resolvedId });
+  }
+}
+const foldedSourceIds = new Set(foldedBundles.map((folded) => folded.sourceId));
+
+function normalizeExchangeId(record) {
+  const resolvedId = entityIdMap.get(record.exchange_id) ?? record.exchange_id;
+  return resolvedId === record.exchange_id ? record : { ...record, exchange_id: resolvedId };
+}
+
 const entityById = new Map(entities.map((entity) => [entity.id, entity]));
 const eventById = new Map(events.map((event) => [event.id, event]));
 const evidenceById = new Map(evidence.map((source) => [source.id, source]));
@@ -96,6 +117,10 @@ for (const { filePath, bundle } of recordEntries) {
       throw new Error(`${filePath}: correction bundle entity does not match guarded correction result`);
     }
     correctionBundles += 1;
+  } else if (foldedSourceIds.has(bundle.entity.id)) {
+    // Repair bundle for an existing canonical entity: do not materialize a
+    // duplicate entity. Its events/evidence are folded in below with their
+    // exchange_id normalized to the resolved canonical id.
   } else if (addOrVerify(entityById, bundle.entity, filePath, 'entity') === 'added') {
     addedEntities += 1;
   } else {
@@ -103,7 +128,7 @@ for (const { filePath, bundle } of recordEntries) {
   }
 
   for (const event of bundle.events) {
-    if (addOrVerify(eventById, event, filePath, 'event') === 'added') {
+    if (addOrVerify(eventById, normalizeExchangeId(event), filePath, 'event') === 'added') {
       addedEvents += 1;
     } else {
       unchangedEntries += 1;
@@ -111,7 +136,7 @@ for (const { filePath, bundle } of recordEntries) {
   }
 
   for (const source of bundle.evidence) {
-    if (addOrVerify(evidenceById, source, filePath, 'evidence') === 'added') {
+    if (addOrVerify(evidenceById, normalizeExchangeId(source), filePath, 'evidence') === 'added') {
       addedEvidence += 1;
     } else {
       unchangedEntries += 1;
@@ -123,6 +148,32 @@ const nextEntities = [...entityById.values()].sort((a, b) => idNumber(a.id) - id
 const nextEvents = [...eventById.values()].sort((a, b) => idNumber(a.id) - idNumber(b.id));
 const nextEvidence = [...evidenceById.values()].sort((a, b) => idNumber(a.id) - idNumber(b.id));
 
+// Safety gate: verify the materialized counts against the maintainer
+// recovery contract before writing anything, so a build that diverges from
+// the reviewed counts never leaves the data files in a broken state.
+const contract = readJson(CONTRACT_PATH);
+const reviewedCounts = contract.reviewed_counts;
+if (!reviewedCounts) {
+  throw new Error(`${CONTRACT_PATH}: reviewed_counts is missing; refusing to write data files`);
+}
+const actualCounts = {
+  entities: nextEntities.length,
+  events: nextEvents.length,
+  evidence: nextEvidence.length,
+};
+const countMismatches = Object.entries(reviewedCounts)
+  .filter(([key, expected]) => actualCounts[key] !== expected)
+  .map(([key, expected]) => `${key}: contract ${expected}, built ${actualCounts[key]}`);
+if (countMismatches.length > 0) {
+  const foldedNote = foldedBundles.length > 0
+    ? ` identity-resolved bundle(s): ${foldedBundles.map((folded) => `${folded.fileName} (${folded.sourceId} -> ${folded.resolvedId})`).join(', ')}.`
+    : '';
+  throw new Error(
+    `built counts do not match reviewed_counts in config/maintainer-recovery-contract.json (${countMismatches.join('; ')}).`
+    + `${foldedNote} No data files were written.`,
+  );
+}
+
 writeJson(entityPath, nextEntities);
 writeJson(eventPath, nextEvents);
 writeJson(evidencePath, nextEvidence);
@@ -131,4 +182,7 @@ console.log(`built data from ${bundleCount} record bundle(s)`);
 console.log(`entities: ${entities.length} -> ${nextEntities.length} (+${addedEntities}; ${correctionBundles} correction bundle(s) retained)`);
 console.log(`events: ${events.length} -> ${nextEvents.length} (+${addedEvents})`);
 console.log(`evidence: ${evidence.length} -> ${nextEvidence.length} (+${addedEvidence})`);
+for (const folded of foldedBundles) {
+  console.log(`identity-resolved bundle folded into canonical entity: ${folded.fileName} (${folded.sourceId} -> ${folded.resolvedId})`);
+}
 console.log(`unchanged existing bundle entries: ${unchangedEntries}`);
