@@ -28,6 +28,7 @@
     "records:audit-overlaps": "node scripts/audit-record-entity-overlaps.mjs",
     "records:validate": "node scripts/audit-record-entity-overlaps.mjs && node scripts/validate-record-bundles.mjs && node scripts/check-record-duplicates.mjs && node scripts/audit-reviewed-bundle-id-collisions.mjs --strict",
     "records:build": "node scripts/build-data-from-records.mjs",
+    "records:build-test": "node scripts/test-records-build-identity-resolution.mjs",
     "records:dedupe": "node scripts/audit-record-entity-overlaps.mjs && node scripts/check-record-duplicates.mjs",
     "backlog:dedupe": "node scripts/check-backlog-dedupe.mjs",
     "backlog:build-unadded": "node scripts/build-verified-unadded-candidates.mjs",
