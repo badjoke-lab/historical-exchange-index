@@ -9,6 +9,10 @@ import { fileURLToPath } from 'node:url';
 // to an existing canonical entity is folded into it instead of being
 // materialized as a duplicate entity, and it must refuse to write data files
 // when the built counts diverge from the recovery contract reviewed_counts.
+// It also covers the legitimate growth path: a genuinely new bundle is
+// blocked (without writes) while reviewed_counts still holds the old totals,
+// and builds normally once the contract is updated through the documented
+// procedure in docs/data-record-workflow.md.
 //
 // Black-box: runs scripts/build-data-from-records.mjs against a temporary
 // fixture tree and inspects the resulting data files.
@@ -120,13 +124,69 @@ try {
     check(`second build leaves ${path.basename(filePath)} byte-identical`, fs.readFileSync(filePath, 'utf8') === content);
   }
 
+  // Legitimate growth path: a genuinely new bundle (new entity, event and
+  // evidence) must be blocked — without touching the data files — while the
+  // contract still holds the old totals, and must build normally once
+  // reviewed_counts is updated through the documented procedure.
+  const growthBundle = {
+    entity: {
+      id: 'hei_ex_000004',
+      slug: 'growthco',
+      canonical_name: 'GrowthCo',
+      official_domain_original: 'growthco.example',
+      official_url_original: 'https://growthco.example',
+      aliases: [],
+    },
+    events: [{ id: 'hei_ev_000003', exchange_id: 'hei_ex_000004' }],
+    evidence: [{ id: 'hei_src_000002', exchange_id: 'hei_ex_000004' }],
+  };
+  writeJson(path.join(fixtureRoot, 'records', 'exchanges', 'growthco.json'), growthBundle);
+
+  const blockedGrowth = runBuild(fixtureRoot);
+  check('build fails when a new bundle is added before reviewed_counts is updated', blockedGrowth.status !== 0);
+  for (const [filePath, content] of snapshot) {
+    check(`blocked growth build leaves ${path.basename(filePath)} untouched`, fs.readFileSync(filePath, 'utf8') === content);
+  }
+
+  writeJson(path.join(fixtureRoot, 'config', 'maintainer-recovery-contract.json'), {
+    reviewed_counts: { entities: 3, events: 3, evidence: 2 },
+  });
+  const growth = runBuild(fixtureRoot);
+  check('build exits 0 for a legitimate new bundle after reviewed_counts is updated', growth.status === 0);
+  if (growth.status !== 0) console.error(growth.stderr || growth.stdout);
+
+  const grownEntities = JSON.parse(fs.readFileSync(entitiesPath, 'utf8'));
+  const grownEvents = JSON.parse(fs.readFileSync(eventsPath, 'utf8'));
+  const grownEvidence = JSON.parse(fs.readFileSync(evidencePath, 'utf8'));
+  check(
+    'new entity is materialized alongside the canonical and first new entities',
+    JSON.stringify(grownEntities.map((entity) => entity.id)) === JSON.stringify(['hei_ex_000001', 'hei_ex_000003', 'hei_ex_000004']),
+  );
+  check(
+    'new bundle event keeps its own exchange_id',
+    grownEvents.find((event) => event.id === 'hei_ev_000003')?.exchange_id === 'hei_ex_000004',
+  );
+  check(
+    'new bundle evidence keeps its own exchange_id',
+    grownEvidence.find((source) => source.id === 'hei_src_000002')?.exchange_id === 'hei_ex_000004',
+  );
+
+  const grownSnapshot = new Map(
+    [entitiesPath, eventsPath, evidencePath].map((filePath) => [filePath, fs.readFileSync(filePath, 'utf8')]),
+  );
+  const growthRerun = runBuild(fixtureRoot);
+  check('post-growth rerun exits 0 (idempotent)', growthRerun.status === 0);
+  for (const [filePath, content] of grownSnapshot) {
+    check(`post-growth rerun leaves ${path.basename(filePath)} byte-identical`, fs.readFileSync(filePath, 'utf8') === content);
+  }
+
   // Safety gate: a contract mismatch must fail the build before any write.
   writeJson(path.join(fixtureRoot, 'config', 'maintainer-recovery-contract.json'), {
-    reviewed_counts: { entities: 99, events: 2, evidence: 1 },
+    reviewed_counts: { entities: 99, events: 3, evidence: 2 },
   });
   const third = runBuild(fixtureRoot);
   check('build fails when built counts diverge from reviewed_counts', third.status !== 0);
-  for (const [filePath, content] of snapshot) {
+  for (const [filePath, content] of grownSnapshot) {
     check(`failed build leaves ${path.basename(filePath)} untouched`, fs.readFileSync(filePath, 'utf8') === content);
   }
 } finally {
