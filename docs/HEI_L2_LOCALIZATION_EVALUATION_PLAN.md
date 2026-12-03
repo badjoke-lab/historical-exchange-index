@@ -56,8 +56,8 @@ Reviewed canonical growth continues after D-1000. BX62 established 1034 reviewed
 
 ```text
 Entities: 1075
-Events:   1140
-Evidence: 4111
+Events:   1165
+Evidence: 4167
 ```
 
 Post-D-1000 entity-growth authority remains:

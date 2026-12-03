@@ -142,6 +142,23 @@
       "is_major_event": true,
       "counterparty_name": "Binance",
       "counterparty_exchange_id": "hei_ex_000003"
+    },
+    {
+      "id": "hei_ev_010259",
+      "exchange_id": "hei_ex_000015",
+      "event_type": "hack",
+      "event_date": "2026-09-27",
+      "title": "MEXC confirmed unauthorized withdrawals through a residual API key",
+      "description": "MEXC CEO Vugar Usi said a compromised user account had been frozen and restored, but an API key that remained on the account allowed the attacker to transfer funds before the incident was fully contained. MEXC later fully compensated the affected user. Independent reporting based on the user's account put the withdrawals at roughly USD 340,000.",
+      "confidence": "high",
+      "impact_level": "high",
+      "event_status_effect": "none",
+      "source_count": 3,
+      "sort_order": 8,
+      "amount_text": "Approximately USD 340,000",
+      "currency_text": "322,110 USDT and 9,133,999 ONE (user-reported)",
+      "is_major_event": true,
+      "notes": "This was an account-level compromise, not a confirmed platform-wide hot-wallet breach or smart-contract exploit. Public reports differ by timezone on whether the withdrawal sequence falls on September 26 or 27; HEI uses 2026-09-27 for the incident marker. The affected user alleged forged/AI-generated identity material was used during the account takeover, but MEXC's public confirmation established the residual API-key mechanism and compensation, not the alleged KYC-bypass method, so HEI does not present the deepfake claim as a confirmed platform finding."
     }
   ],
   "evidence": [
@@ -399,6 +416,51 @@
       "reliability": "medium",
       "claim_scope": "event",
       "notes": "Contemporaneous coverage of the Binance restriction; not independent proof of individual account outcomes."
+    },
+    {
+      "id": "hei_src_012843",
+      "exchange_id": "hei_ex_000015",
+      "event_id": "hei_ev_010259",
+      "source_type": "news_article",
+      "title": "MEXC Confirms $340,000 Loss From API Key, Fully Compensates Affected User",
+      "url": "https://www.cryptotimes.io/2026/09/29/mexc-confirms-340000-loss-from-api-key-fully-compensates-affected-user/",
+      "publisher": "The Crypto Times",
+      "published_at": "2026-09-29",
+      "archived_url": "https://web.archive.org/web/*/https://www.cryptotimes.io/2026/09/29/mexc-confirms-340000-loss-from-api-key-fully-compensates-affected-user/",
+      "accessed_at": "2026-10-08",
+      "reliability": "medium",
+      "claim_scope": "event",
+      "notes": "Independent report reproducing MEXC CEO Vugar Usi's confirmation that a residual API key remained after account recovery, enabled the transfer, and that MEXC fully compensated the affected user. It also reports the affected user's asset amounts and account-takeover timeline."
+    },
+    {
+      "id": "hei_src_012844",
+      "exchange_id": "hei_ex_000015",
+      "event_id": "hei_ev_010259",
+      "source_type": "news_article",
+      "title": "MEXC CEO stated that the residual API key caused funds to be transferred out and has fully compensated",
+      "url": "https://www.chaincatcher.com/en/article/2292873",
+      "publisher": "ChainCatcher",
+      "published_at": "2026-09-29",
+      "archived_url": "https://web.archive.org/web/*/https://www.chaincatcher.com/en/article/2292873",
+      "accessed_at": "2026-10-08",
+      "reliability": "medium",
+      "claim_scope": "event",
+      "notes": "Independent report summarizing the CEO statement: MEXC detected abnormal account activity, froze the account, helped restore the original email and authenticator, later found that a residual API key enabled the transfer, and provided full compensation while investigation continued."
+    },
+    {
+      "id": "hei_src_012845",
+      "exchange_id": "hei_ex_000015",
+      "event_id": "hei_ev_010259",
+      "source_type": "news_article",
+      "title": "MEXC User Alleges $340,000 Loss After Attacker API Was Not Revoked",
+      "url": "https://www.tokenpost.com/news/technology/24802",
+      "publisher": "TokenPost",
+      "published_at": "2026-09-28",
+      "archived_url": "https://web.archive.org/web/*/https://www.tokenpost.com/news/technology/24802",
+      "accessed_at": "2026-10-08",
+      "reliability": "medium",
+      "claim_scope": "event",
+      "notes": "Contemporary report based on the affected user's disclosure, including approximately 322,110 USDT and 9,133,999 ONE withdrawn after the account-recovery process. Used for the reported amount and sequence, not as sole proof of the attacker's identity-verification method."
     }
   ]
 }
