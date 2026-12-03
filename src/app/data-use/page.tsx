@@ -46,6 +46,12 @@ export default function DataUsePage() {
               <div className="v">API access and complex billing systems are on hold until demand is confirmed. HEI is a historical registry, not a real-time monitoring feed, and no API is offered today.</div>
             </div>
           </div>
+          <p className="muted" style={{ margin: '18px 0 0', lineHeight: 1.75 }}>
+            A worked sample of the detailed breakdowns is published so the depth is visible before any
+            engagement: <a href="/data-use/sample/">Sample report: detailed breakdowns</a> — by business type,
+            recorded death reason, jurisdiction, regulatory action, and lifespan, with scope and missing data
+            stated.
+          </p>
         </div>
 
         <div className="section">
@@ -127,6 +133,9 @@ export default function DataUsePage() {
             </a>
             <a className="btn" href="/stats/annual/">
               See annual statistics
+            </a>
+            <a className="btn" href="/data-use/sample/">
+              Read the sample report
             </a>
           </div>
         </div>

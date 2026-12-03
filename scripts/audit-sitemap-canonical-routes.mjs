@@ -40,6 +40,7 @@ const STATIC_ROUTES = [
   '/about/',
   '/donate/',
   '/data-use/',
+  '/data-use/sample/',
 ]
 
 const JAPANESE_STATIC_ROUTES = [
