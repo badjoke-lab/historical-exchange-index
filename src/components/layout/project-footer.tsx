@@ -54,6 +54,10 @@ export default function ProjectFooter({ locale, supportHref }: Props) {
               <small>{project.description}</small>
             </a>
           ))}
+          <a href="https://bsky.app/profile/cryptoregnet.bsky.social" className={styles.networkLink}>
+            <span>Crypto Registry Network</span>
+            <small>{ja ? 'Blueskyで更新情報を発信' : 'Network updates on Bluesky'}</small>
+          </a>
         </div>
       </section>
 
