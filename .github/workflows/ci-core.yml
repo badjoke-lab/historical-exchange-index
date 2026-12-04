@@ -24,6 +24,7 @@ jobs:
       - run: npm run cloudflare:config:print
       - run: npm run lint
       - run: npm run records:validate
+      - run: npm run records:build-test
       - run: npm run counts:test
       - run: node scripts/check-country-or-origin-strict.mjs --self-test
       - run: node scripts/check-country-or-origin-strict.mjs
