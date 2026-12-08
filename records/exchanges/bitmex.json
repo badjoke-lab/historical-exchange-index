@@ -30,14 +30,18 @@
       "summary": "Cryptocurrency derivatives exchange founded in 2014. HEI records BitMEX as an active exchange with event-backed regulatory history, including U.S. enforcement actions, a 2021 CFTC/FinCEN settlement, founder guilty pleas, and a later company plea/fine.",
       "official_url_status": "live_unverified",
       "notes": "",
-      "last_verified_at": "2026-06-07"
+      "last_verified_at": "2026-06-07",
+      "death_reason": null,
+      "death_date": null
     },
     "changes": {
-      "status": "limited",
-      "summary": "Seychelles-operated cryptocurrency derivatives and spot exchange winding down after announcing that exchange services will end on 23 September 2026. New registrations stopped immediately, with reduce-only trading scheduled from 26 August before final closure.",
+      "status": "dead",
+      "summary": "Seychelles-operated cryptocurrency derivatives and spot exchange that ceased trading operations on 23 September 2026 at 04:00 UTC following a strategic board review. Legacy balance withdrawals and offboarding remain separate from exchange trading.",
       "official_url_status": "live_verified",
-      "notes": "BitMEX announced a phased wind-down on 23 July 2026. The exchange remains operational for existing users during the transition, so HEI uses limited rather than dead. New account registrations stopped immediately; risk limits are scheduled for 26 August, and exchange services are scheduled to end at 04:00 UTC on 23 September 2026. The status, death reason, and death date should be reviewed again when the effective closure occurs.",
-      "last_verified_at": "2026-07-23"
+      "notes": "BitMEX announced the closure on 23 July 2026, and its current official help-center FAQ confirms that all trading services officially ceased at 04:00 UTC on 23 September 2026. The Board of HDR Global Trading Limited chose to close the exchange following a strategic business review; BitMEX states the decision was not caused by legal or regulatory issues. Legacy balance withdrawal/offboarding access must not be confused with ongoing trading. Last verified 2026-10-30.",
+      "last_verified_at": "2026-10-30",
+      "death_reason": "voluntary_shutdown",
+      "death_date": "2026-09-23"
     }
   },
   "events": [
