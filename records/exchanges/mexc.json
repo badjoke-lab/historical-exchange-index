@@ -16,8 +16,8 @@
     "official_url_status": "live_verified",
     "archived_url": "https://web.archive.org/web/*/https://www.mexc.com/",
     "confidence": "high",
-    "notes": "Official company material and an independent exchange profile support the 2018 operating year and continuing service. Regional offboarding establishes limited status; MEXC stated on November 7 that it continued operating. No global closure or insolvency is established. The December 10 U.S. order effective date and March 5, 2027 France withdrawal cutoff are scheduled, not confirmed completed.",
-    "last_verified_at": "2026-11-18"
+    "notes": "Official company material and an independent exchange profile support the 2018 operating year and continuing service. Regional offboarding establishes limited status; MEXC stated on November 7 that it continued operating. No global closure or insolvency is established. FinCEN extended the effective date of its November 2026 special measure by 30 days, from December 10, 2026 to January 9, 2027, with all other provisions unchanged; the March 5, 2027 France withdrawal cutoff remains scheduled, not confirmed completed.",
+    "last_verified_at": "2026-12-10"
   },
   "entity_correction": {
     "entity_id": "hei_ex_000015",
@@ -31,8 +31,8 @@
     "changes": {
       "summary": "Seychelles-registered centralized cryptocurrency exchange operating since 2018, with spot and derivatives markets. It announced regional service wind-downs in the Netherlands and France in 2026 and faces a FinCEN special measure and Binance counterparty transfer restrictions.",
       "official_url_status": "live_verified",
-      "notes": "Official company material and an independent exchange profile support the 2018 operating year and continuing service. Regional offboarding establishes limited status; MEXC stated on November 7 that it continued operating. No global closure or insolvency is established. The December 10 U.S. order effective date and March 5, 2027 France withdrawal cutoff are scheduled, not confirmed completed.",
-      "last_verified_at": "2026-11-18",
+      "notes": "Official company material and an independent exchange profile support the 2018 operating year and continuing service. Regional offboarding establishes limited status; MEXC stated on November 7 that it continued operating. No global closure or insolvency is established. FinCEN extended the effective date of its November 2026 special measure by 30 days, from December 10, 2026 to January 9, 2027, with all other provisions unchanged; the March 5, 2027 France withdrawal cutoff remains scheduled, not confirmed completed.",
+      "last_verified_at": "2026-12-10",
       "status": "limited"
     }
   },
@@ -71,13 +71,13 @@
       "event_type": "regulatory_action",
       "event_date": "2026-11-06",
       "title": "FinCEN issued order restricting MEXC-related funds transfers",
-      "description": "The U.S. Financial Crimes Enforcement Network issued an order restricting certain transfers involving MEXC Global by covered financial institutions. The order was published on November 10 and takes effect on December 10, 2026. MEXC stated on November 7 that its platform continued operating and that it had begun an independent review of AML and sanctions controls.",
+      "description": "The U.S. Financial Crimes Enforcement Network issued an order restricting certain transfers involving MEXC Global by covered financial institutions. The order was published on November 10 with an initial effective date of December 10, 2026, later extended to January 9, 2027. MEXC stated on November 7 that its platform continued operating and that it had begun an independent review of AML and sanctions controls.",
       "confidence": "high",
       "impact_level": "high",
       "event_status_effect": "none",
       "source_count": 4,
       "sort_order": 3,
-      "notes": "The order is jurisdiction- and institution-specific; applicability includes covered institutions and specified MEXC Global entities. It does not establish global exchange closure or prove customer asset losses. Effective date is scheduled, not yet reached."
+      "notes": "The order is jurisdiction- and institution-specific; applicability includes covered institutions and specified MEXC Global entities. It does not establish global exchange closure or prove customer asset losses."
     },
     {
       "id": "hei_ev_26111801",
@@ -159,6 +159,21 @@
       "currency_text": "322,110 USDT and 9,133,999 ONE (user-reported)",
       "is_major_event": true,
       "notes": "This was an account-level compromise, not a confirmed platform-wide hot-wallet breach or smart-contract exploit. Public reports differ by timezone on whether the withdrawal sequence falls on September 26 or 27; HEI uses 2026-09-27 for the incident marker. The affected user alleged forged/AI-generated identity material was used during the account takeover, but MEXC's public confirmation established the residual API-key mechanism and compensation, not the alleged KYC-bypass method, so HEI does not present the deepfake claim as a confirmed platform finding."
+    },
+    {
+      "id": "hei_ev_261210",
+      "exchange_id": "hei_ex_000015",
+      "event_type": "regulatory_action",
+      "event_date": "2026-12-04",
+      "title": "FinCEN extended MEXC order effective date to January 9, 2027",
+      "description": "In an order dated December 4, 2026 and published in the Federal Register on December 8, FinCEN extended the effective date of its November 2026 special measure prohibiting certain transmittals of funds involving MEXC Global by 30 days, from December 10, 2026 to January 9, 2027. All other provisions of the November order remain unchanged.",
+      "confidence": "high",
+      "impact_level": "high",
+      "event_status_effect": "none",
+      "source_count": 1,
+      "sort_order": 9,
+      "notes": "The extension changes only the effective date; it does not withdraw the order, establish a global closure, or prove customer asset losses. The January 9, 2027 effective date is scheduled, not yet reached at the December 10, 2026 review.",
+      "is_major_event": true
     }
   ],
   "evidence": [
@@ -461,6 +476,21 @@
       "reliability": "medium",
       "claim_scope": "event",
       "notes": "Contemporary report based on the affected user's disclosure, including approximately 322,110 USDT and 9,133,999 ONE withdrawn after the account-recovery process. Used for the reported amount and sequence, not as sole proof of the attacker's identity-verification method."
+    },
+    {
+      "id": "hei_src_261210",
+      "exchange_id": "hei_ex_000015",
+      "event_id": "hei_ev_261210",
+      "source_type": "regulatory_notice",
+      "title": "Imposition of Special Measure Prohibiting Certain Transmittal of Funds Involving MEXC Global; Extension of Effective Date",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-08/html/2026-24887.htm",
+      "publisher": "Financial Crimes Enforcement Network / Federal Register",
+      "published_at": "2026-12-08",
+      "archived_url": null,
+      "accessed_at": "2026-12-10",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "Official publication, 91 FR 80109, document 2026-24887; order dated December 4, 2026, extending the effective date to January 9, 2027 with all other provisions unchanged."
     }
   ]
 }

@@ -7,8 +7,8 @@
   "next_item": "Language Selection Gate",
   "reviewed_counts": {
     "entities": 1075,
-    "events": 1171,
-    "evidence": 4178
+    "events": 1172,
+    "evidence": 4179
   },
   "authoritative_paths": {
     "agent_instructions": "AGENTS.md",
