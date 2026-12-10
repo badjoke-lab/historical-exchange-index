@@ -3,14 +3,16 @@
     "id": "hei_ex_001142",
     "slug": "perpl",
     "canonical_name": "Perpl",
-    "aliases": ["Perpl Exchange"],
+    "aliases": [
+      "Perpl Exchange"
+    ],
     "type": "dex",
-    "status": "active",
+    "status": "limited",
     "death_reason": null,
     "launch_date": null,
     "death_date": null,
     "country_or_origin": "Monad ecosystem",
-    "summary": "Fully on-chain perpetual futures exchange on Monad using a central-limit-order-book trading model with on-chain execution and collateral.",
+    "summary": "Fully on-chain perpetual futures exchange on Monad using a central-limit-order-book trading model with on-chain execution and collateral. Perpl announced on December 10, 2026 that it will wind down: trading and deposits close on December 17, 2026, the main app goes offline on January 3, 2027, and a recovery page remains available until January 31, 2027.",
     "official_url_original": "https://perpl.xyz/",
     "official_domain_original": "perpl.xyz",
     "official_url_status": "live_verified",
@@ -18,10 +20,26 @@
     "predecessor_id": null,
     "successor_id": null,
     "confidence": "high",
-    "last_verified_at": "2026-08-10",
-    "notes": "Current first-party site identifies Perpl as a fully on-chain CLOB-based perpetual futures DEX on Monad. Independent current protocol metrics report non-zero perpetual volume, open interest, fees, revenue, and TVL. An exact launch date, legal entity, or jurisdiction is not asserted."
+    "last_verified_at": "2026-12-11",
+    "notes": "First-party site identifies Perpl as a fully on-chain CLOB-based perpetual futures DEX on Monad. Two contemporaneous reports of the operator's December 10, 2026 wind-down announcement support limited classification as of 2026-12-11; the team attributed the closure to failed ecosystem support for a planned second season, a core liquidity partner winding down, and insufficient scale and runway. Trading cutoff, app shutdown, and recovery-page closure are scheduled, not yet completed, so death_date remains null. The operator stated user funds are safe; no independent verification of balances or withdrawal capacity is recorded. An exact launch date, legal entity, or jurisdiction is not asserted."
   },
-  "events": [],
+  "events": [
+    {
+      "id": "hei_ev_261211",
+      "exchange_id": "hei_ex_001142",
+      "event_type": "shutdown_announced",
+      "event_date": "2026-12-10",
+      "title": "Perpl announces wind-down; trading closes December 17, 2026",
+      "description": "Perpl announced on December 10, 2026 that it will wind down its Monad perpetuals exchange. Trading and deposits close on December 17, 2026, when open orders will be cancelled and remaining positions settled at the last mark price. The main app remains available for withdrawals and trading-history access until January 3, 2027, and a recovery page remains available until January 31, 2027. The team attributed the closure to ecosystem support for a planned second season falling through, a core liquidity partner winding down, and insufficient scale and runway.",
+      "confidence": "medium",
+      "impact_level": "high",
+      "event_status_effect": "limited",
+      "source_count": 2,
+      "sort_order": 1,
+      "notes": "Announcement and milestones are supported by two contemporaneous reports referencing the operator announcement; a permanent official announcement URL outside social media was not established at review. All closure dates are scheduled and future-dated as of 2026-12-11.",
+      "is_major_event": true
+    }
+  ],
   "evidence": [
     {
       "id": "hei_src_012525",
@@ -51,7 +69,37 @@
       "accessed_at": "2026-08-10",
       "reliability": "medium",
       "claim_scope": "status",
-      "notes": "Independent current metrics report non-zero Monad perpetual volume, open interest, fees, revenue, and TVL, supporting the active classification."
+      "notes": "Independent metrics from August 2026 reported non-zero Monad perpetual volume, open interest, fees, revenue, and TVL, supporting the then-active classification. Historical, not current-status support after the December 2026 wind-down announcement."
+    },
+    {
+      "id": "hei_src_26121101",
+      "exchange_id": "hei_ex_001142",
+      "event_id": "hei_ev_261211",
+      "source_type": "news_article",
+      "title": "Perpl shutdown: trading and withdrawal deadlines",
+      "url": "https://defiprime.com/perpl-shutdown-withdrawal-deadlines",
+      "publisher": "DeFi Prime",
+      "published_at": "2026-12-10",
+      "archived_url": null,
+      "accessed_at": "2026-12-11",
+      "reliability": "medium",
+      "claim_scope": "event",
+      "notes": "Contemporaneous report of the operator shutdown notice: December 17, 2026 trading and deposit cutoff with settlement at last mark price, main app offline January 3, 2027, recovery page until January 31, 2027, and stated reasons (failed ecosystem support, liquidity partner wind-down, insufficient growth and runway)."
+    },
+    {
+      "id": "hei_src_26121102",
+      "exchange_id": "hei_ex_001142",
+      "event_id": "hei_ev_261211",
+      "source_type": "news_article",
+      "title": "Monad Perps Exchange Perpl to End Trading Dec. 17",
+      "url": "https://thedefiant.io/news/defi/monad-perps-exchange-perpl-to-end-trading-dec-17",
+      "publisher": "The Defiant",
+      "published_at": "2026-12-10",
+      "archived_url": null,
+      "accessed_at": "2026-12-11",
+      "reliability": "medium",
+      "claim_scope": "event",
+      "notes": "Contemporaneous report corroborating the December 17, 2026 trading cutoff, settlement of open positions at the last mark price, and recovery-site withdrawals until January 31, 2027."
     }
   ]
 }
