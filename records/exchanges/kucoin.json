@@ -10,14 +10,27 @@
     "launch_date": "2017-01-01",
     "death_date": null,
     "country_or_origin": "Seychelles",
-    "summary": "Seychelles-based centralized exchange launched in 2017 and still operating under the KuCoin brand.",
+    "summary": "Seychelles-based centralized exchange launched in 2017 and still operating under the KuCoin brand. Its Austrian EU entity, KuCoin EU Exchange GmbH, was prohibited by Austria's FMA from continuing business operations with immediate effect in an emergency decision published on December 7, 2026; the entity challenged the order and said it would comply while the challenge is pending.",
     "official_url_original": "https://www.kucoin.com/",
     "official_domain_original": "kucoin.com",
     "official_url_status": "live_unverified",
     "archived_url": "https://web.archive.org/web/*/https://www.kucoin.com/",
     "confidence": "high",
-    "notes": "",
-    "last_verified_at": "2026-04-07"
+    "notes": "Global KuCoin operation remains active; the December 2026 FMA prohibition applies to KuCoin EU Exchange GmbH, the Austrian MiCA-licensed entity, and is not a global closure. KuCoin EU said the order was issued on November 27, 2026, is not final, does not allege a breach of EU sanctions, and that it has not onboarded new customers or offered trading services since February 4, 2026. A proposed EU-wide transaction ban reported in December 2026 was not adopted at review and is not recorded as an event.",
+    "last_verified_at": "2026-12-11"
+  },
+  "entity_correction": {
+    "entity_id": "hei_ex_000014",
+    "expected": {
+      "summary": "Seychelles-based centralized exchange launched in 2017 and still operating under the KuCoin brand.",
+      "notes": "",
+      "last_verified_at": "2026-04-07"
+    },
+    "changes": {
+      "summary": "Seychelles-based centralized exchange launched in 2017 and still operating under the KuCoin brand. Its Austrian EU entity, KuCoin EU Exchange GmbH, was prohibited by Austria's FMA from continuing business operations with immediate effect in an emergency decision published on December 7, 2026; the entity challenged the order and said it would comply while the challenge is pending.",
+      "notes": "Global KuCoin operation remains active; the December 2026 FMA prohibition applies to KuCoin EU Exchange GmbH, the Austrian MiCA-licensed entity, and is not a global closure. KuCoin EU said the order was issued on November 27, 2026, is not final, does not allege a breach of EU sanctions, and that it has not onboarded new customers or offered trading services since February 4, 2026. A proposed EU-wide transaction ban reported in December 2026 was not adopted at review and is not recorded as an event.",
+      "last_verified_at": "2026-12-11"
+    }
   },
   "events": [
     {
@@ -61,6 +74,21 @@
       "source_count": 1,
       "sort_order": 3,
       "notes": "The action was jurisdiction-specific and did not end KuCoin's global exchange operation."
+    },
+    {
+      "id": "hei_ev_26121199",
+      "exchange_id": "hei_ex_000014",
+      "event_type": "regulatory_action",
+      "event_date": "2026-12-07",
+      "title": "Austria's FMA prohibits KuCoin EU Exchange GmbH from conducting business",
+      "description": "Austria's Financial Market Authority (FMA) published an emergency administrative decision on December 7, 2026 prohibiting KuCoin EU Exchange GmbH from continuing business operations with immediate effect, to ensure directly applicable EU sanctions measures are observed effectively through organisational measures still to be implemented. KuCoin EU said the order was issued on November 27, 2026 as a mandate order, that it lodged a formal appeal on December 3, 2026, that the order is not final and does not allege a breach of EU sanctions, and that it would comply while the appeal is pending. The entity said it has not onboarded new customers or offered trading services since February 4, 2026. The prohibition applies to the Austrian EU entity and does not end KuCoin's global exchange operation.",
+      "confidence": "high",
+      "impact_level": "high",
+      "event_status_effect": "limited",
+      "source_count": 2,
+      "sort_order": 4,
+      "notes": "Event date is the FMA publication date; the order issuance date (November 27, 2026) and appeal date (December 3, 2026) are from KuCoin EU's statement, with the appeal date also confirmed by the FMA. No expiry date for the prohibition was published at review.",
+      "is_major_event": true
     }
   ],
   "evidence": [
@@ -123,6 +151,36 @@
       "reliability": "high",
       "claim_scope": "event",
       "notes": "Contemporaneous reporting of the guilty plea, monetary resolution and two-year U.S. market exit."
+    },
+    {
+      "id": "hei_src_26121191",
+      "exchange_id": "hei_ex_000014",
+      "event_id": "hei_ev_26121199",
+      "source_type": "regulatory_notice",
+      "title": "Announcement: FMA prohibits KuCoin EU Exchange GmbH from conducting business due to organisational measures to be implemented regarding the observance of EU sanctions measures",
+      "url": "https://www.fma.gv.at/en/announcement-fma-prohibits-kucoin-eu-exchange-gmbh-from-conducting-business-due-to-organisational-measures-to-be-implemented-regarding-the-observance-of-eu-sanctions-measures/",
+      "publisher": "Austrian Financial Market Authority (FMA)",
+      "published_at": "2026-12-07",
+      "archived_url": null,
+      "accessed_at": "2026-12-11",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "Primary regulator announcement: emergency administrative decision prohibiting continuation of business operations with immediate effect; KuCoin EU Exchange GmbH challenged the decision on December 3, 2026."
+    },
+    {
+      "id": "hei_src_26121192",
+      "exchange_id": "hei_ex_000014",
+      "event_id": "hei_ev_26121199",
+      "source_type": "official_statement",
+      "title": "KuCoin EU Refutes FMA Order and Challenges Its Publication",
+      "url": "https://tools.prnewswire.com:443/en-us/live/11267/release/20261208EN14694?filter=11267",
+      "publisher": "KuCoin EU Exchange GmbH via PR Newswire",
+      "published_at": "2026-12-08",
+      "archived_url": null,
+      "accessed_at": "2026-12-11",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "Operator statement: order issued November 27, 2026 as a mandate order, formal appeal lodged December 3, 2026, order not final, no alleged breach of EU sanctions, no new customers or trading services since February 4, 2026, and compliance while the appeal is pending."
     }
   ]
 }
