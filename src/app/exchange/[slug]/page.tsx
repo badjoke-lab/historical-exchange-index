@@ -72,7 +72,9 @@ function buildMetadataDescription(entity: ReturnType<typeof loadEntities>[number
   const origin = entity.country_or_origin ? ` from ${entity.country_or_origin}` : ''
   const deathReason = entity.death_reason ? ` Death reason: ${getDeathReasonLabel(entity.death_reason).toLowerCase()}.` : ''
 
-  return `Historical record for ${entity.canonical_name}, a ${statusLabel} ${typeLabel} crypto exchange${origin}, with timeline events, archived URLs, and evidence links.${deathReason}`
+  const article = /^[aeiou]/i.test(statusLabel) ? 'an' : 'a'
+
+  return `Historical record for ${entity.canonical_name}, ${article} ${statusLabel} ${typeLabel} crypto exchange${origin}, with timeline events, archived URLs, and evidence links.${deathReason}`
 }
 
 export function generateStaticParams() {
