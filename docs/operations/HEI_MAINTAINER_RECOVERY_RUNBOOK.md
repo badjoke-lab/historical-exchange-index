@@ -225,9 +225,9 @@ scripts/lib/entity-corrections.mjs
 Reviewed counts re-derived on 2026-09-25 from the current reviewed bundle state are:
 
 ```text
-Entities: 1076
-Events:   1175
-Evidence: 4186
+Entities: 1077
+Events:   1176
+Evidence: 4189
 ```
 
 These numbers remain a checkpoint only. Re-derive them after later reviewed growth instead of copying them forward blindly.
