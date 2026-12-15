@@ -1,0 +1,610 @@
+{
+  "monitor": "evidence-health-watch",
+  "status": "ok",
+  "started_at": "2026-12-07T13:01:15.776Z",
+  "finished_at": "2026-12-07T13:01:29.467Z",
+  "findings": [
+    {
+      "finding_id": "finding_1796648479126_6spx55",
+      "monitor": "evidence-health-watch",
+      "severity": "high",
+      "category": "source_unavailable_archive_missing",
+      "title": "Evidence source URL issue: hei_src_012766",
+      "summary": "Supreme Court of Seychelles ruling on CoinFLEX arrangement — https://seylii.org/akn/sc/judgment/scsc/2022/718/eng%402022-08-17/source.pdf -> not_found HTTP 404",
+      "affected_entity": {
+        "matched_existing_entity": true,
+        "id": "hei_ex_000313",
+        "slug": null,
+        "canonical_name": null
+      },
+      "recommended_action": "find_archive_or_replacement_evidence",
+      "source_urls": [
+        "https://seylii.org/akn/sc/judgment/scsc/2022/718/eng%402022-08-17/source.pdf"
+      ],
+      "confidence": "medium",
+      "dedupe_key": "evidence-health-watch:source_unavailable_archive_missing:hei_src_012766",
+      "first_seen_at": "2026-12-07T13:01:32.122Z",
+      "last_seen_at": "2026-12-07T13:01:32.122Z",
+      "repeat_count": 1,
+      "is_new": true,
+      "is_repeated": false,
+      "suppressed": false,
+      "noise_control": "visible"
+    },
+    {
+      "finding_id": "finding_1796648479223_8ijfy8",
+      "monitor": "evidence-health-watch",
+      "severity": "high",
+      "category": "source_unavailable_archive_missing",
+      "title": "Evidence source URL issue: hei_src_012767",
+      "summary": "Supreme Court of Seychelles interim approval of CoinFLEX arrangement — https://seylii.org/akn/sc/judgment/scsc/2022/718/eng%402022-08-17/source.pdf -> not_found HTTP 404",
+      "affected_entity": {
+        "matched_existing_entity": true,
+        "id": "hei_ex_000313",
+        "slug": null,
+        "canonical_name": null
+      },
+      "recommended_action": "find_archive_or_replacement_evidence",
+      "source_urls": [
+        "https://seylii.org/akn/sc/judgment/scsc/2022/718/eng%402022-08-17/source.pdf"
+      ],
+      "confidence": "medium",
+      "dedupe_key": "evidence-health-watch:source_unavailable_archive_missing:hei_src_012767",
+      "first_seen_at": "2026-12-07T13:01:32.122Z",
+      "last_seen_at": "2026-12-07T13:01:32.122Z",
+      "repeat_count": 1,
+      "is_new": true,
+      "is_repeated": false,
+      "suppressed": false,
+      "noise_control": "visible"
+    }
+  ],
+  "candidates": [],
+  "errors": [],
+  "summary": {
+    "findings_count": 2,
+    "visible_findings_count": 2,
+    "candidate_count": 0,
+    "errors_count": 0,
+    "critical": 0,
+    "high": 2,
+    "medium": 0,
+    "low": 0
+  },
+  "evidence_health_summary": {
+    "enabled": true,
+    "evidence_with_urls": 4176,
+    "checked": 25,
+    "findings": 2,
+    "source_raw_only": 5,
+    "archive_healthy": 0,
+    "without_archive_total": 469
+  },
+  "evidence_url_checks": [
+    {
+      "evidence_id": "hei_src_010066",
+      "exchange_id": "hei_ex_000295",
+      "event_id": null,
+      "title": "Komodo AtomicDEX public beta announcement",
+      "publisher": "Komodo Platform",
+      "url": "https://komodoplatform.com/en/blog/atomicdex-komodos-revolutionary-p2p-atomic-swap-decentralized-exchange-now-in-public-beta/",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://komodoplatform.com/en/blog/atomicdex-komodos-revolutionary-p2p-atomic-swap-decentralized-exchange-now-in-public-beta/",
+        "normalized_url": "https://komodoplatform.com/en/blog/atomicdex-komodos-revolutionary-p2p-atomic-swap-decentralized-exchange-now-in-public-beta/",
+        "status": "redirected",
+        "http_status": 200,
+        "final_url": "https://gleec.com/blog/",
+        "content_type": "text/html; charset=utf-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": true
+    },
+    {
+      "evidence_id": "hei_src_012278",
+      "exchange_id": "hei_ex_001030",
+      "event_id": "hei_ev_010085",
+      "title": "CoinCatch Final Wind-Down Notice",
+      "publisher": "CoinCatch",
+      "url": "https://www.coincatch.cc/baseasset/img/home/web-en.png",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://www.coincatch.cc/baseasset/img/home/web-en.png",
+        "normalized_url": "https://www.coincatch.cc/baseasset/img/home/web-en.png",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://www.coincatch.cc/baseasset/img/home/web-en.png",
+        "content_type": "text/html; charset=utf-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_012612",
+      "exchange_id": "hei_ex_001163",
+      "event_id": "hei_ev_010138",
+      "title": "Hanbitco exchange service termination schedule",
+      "publisher": "Flybit",
+      "url": "https://flybit.zendesk.com/hc/ko/articles/32239235923993--%EC%A4%91%EC%9A%94-%ED%95%9C%EB%B9%97%EC%BD%94-%EA%B1%B0%EB%9E%98%EC%86%8C-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%A2%85%EB%A3%8C%EC%97%90-%EB%94%B0%EB%A5%B8-100%EB%A7%8C-%EC%9B%90-%EC%9D%B4%EC%83%81-%EA%B0%80%EC%83%81%EC%9E%90%EC%82%B0-%EC%B6%9C%EA%B8%88-%EC%A4%91%EB%8B%A8-%EC%95%88%EB%82%B4",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://flybit.zendesk.com/hc/ko/articles/32239235923993--%EC%A4%91%EC%9A%94-%ED%95%9C%EB%B9%97%EC%BD%94-%EA%B1%B0%EB%9E%98%EC%86%8C-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%A2%85%EB%A3%8C%EC%97%90-%EB%94%B0%EB%A5%B8-100%EB%A7%8C-%EC%9B%90-%EC%9D%B4%EC%83%81-%EA%B0%80%EC%83%81%EC%9E%90%EC%82%B0-%EC%B6%9C%EA%B8%88-%EC%A4%91%EB%8B%A8-%EC%95%88%EB%82%B4",
+        "normalized_url": "https://flybit.zendesk.com/hc/ko/articles/32239235923993--%EC%A4%91%EC%9A%94-%ED%95%9C%EB%B9%97%EC%BD%94-%EA%B1%B0%EB%9E%98%EC%86%8C-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%A2%85%EB%A3%8C%EC%97%90-%EB%94%B0%EB%A5%B8-100%EB%A7%8C-%EC%9B%90-%EC%9D%B4%EC%83%81-%EA%B0%80%EC%83%81%EC%9E%90%EC%82%B0-%EC%B6%9C%EA%B8%88-%EC%A4%91%EB%8B%A8-%EC%95%88%EB%82%B4",
+        "status": "http_error",
+        "http_status": 403,
+        "final_url": "https://flybit.zendesk.com/hc/ko/articles/32239235923993--%EC%A4%91%EC%9A%94-%ED%95%9C%EB%B9%97%EC%BD%94-%EA%B1%B0%EB%9E%98%EC%86%8C-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%A2%85%EB%A3%8C%EC%97%90-%EB%94%B0%EB%A5%B8-100%EB%A7%8C-%EC%9B%90-%EC%9D%B4%EC%83%81-%EA%B0%80%EC%83%81%EC%9E%90%EC%82%B0-%EC%B6%9C%EA%B8%88-%EC%A4%91%EB%8B%A8-%EC%95%88%EB%82%B4",
+        "content_type": "text/html; charset=UTF-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": true
+    },
+    {
+      "evidence_id": "hei_src_012769",
+      "exchange_id": "hei_ex_000283",
+      "event_id": "hei_ev_010226",
+      "title": "Bitvavo welcomes new clients from crypto broker LiteBit",
+      "publisher": "Bitvavo",
+      "url": "https://bitvavo.com/de/news/bitvavo-verwelkomt-overstappers-van-crypto-broker-litebit",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://bitvavo.com/de/news/bitvavo-verwelkomt-overstappers-van-crypto-broker-litebit",
+        "normalized_url": "https://bitvavo.com/de/news/bitvavo-verwelkomt-overstappers-van-crypto-broker-litebit",
+        "status": "http_error",
+        "http_status": 403,
+        "final_url": "https://bitvavo.com/de/news/bitvavo-verwelkomt-overstappers-van-crypto-broker-litebit",
+        "content_type": "text/html; charset=UTF-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": true
+    },
+    {
+      "evidence_id": "hei_src_012771",
+      "exchange_id": "hei_ex_000283",
+      "event_id": "hei_ev_010227",
+      "title": "LiteBit no longer available",
+      "publisher": "LiteBit",
+      "url": "https://www.litebit.eu/en/contact",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://www.litebit.eu/en/contact",
+        "normalized_url": "https://www.litebit.eu/en/contact",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://www.litebit.eu/en/contact",
+        "content_type": "text/html",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_012766",
+      "exchange_id": "hei_ex_000313",
+      "event_id": "hei_ev_010223",
+      "title": "Supreme Court of Seychelles ruling on CoinFLEX arrangement",
+      "publisher": "Supreme Court of Seychelles / SeyLII",
+      "url": "https://seylii.org/akn/sc/judgment/scsc/2022/718/eng%402022-08-17/source.pdf",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://seylii.org/akn/sc/judgment/scsc/2022/718/eng%402022-08-17/source.pdf",
+        "normalized_url": "https://seylii.org/akn/sc/judgment/scsc/2022/718/eng%402022-08-17/source.pdf",
+        "status": "not_found",
+        "http_status": 404,
+        "final_url": "https://www.seylii.org/akn/sc/judgment/scsc/2022/718/eng%402022-08-17/source.pdf",
+        "content_type": "application/json",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": true,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_012767",
+      "exchange_id": "hei_ex_000313",
+      "event_id": "hei_ev_010224",
+      "title": "Supreme Court of Seychelles interim approval of CoinFLEX arrangement",
+      "publisher": "Supreme Court of Seychelles / SeyLII",
+      "url": "https://seylii.org/akn/sc/judgment/scsc/2022/718/eng%402022-08-17/source.pdf",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://seylii.org/akn/sc/judgment/scsc/2022/718/eng%402022-08-17/source.pdf",
+        "normalized_url": "https://seylii.org/akn/sc/judgment/scsc/2022/718/eng%402022-08-17/source.pdf",
+        "status": "not_found",
+        "http_status": 404,
+        "final_url": "https://www.seylii.org/akn/sc/judgment/scsc/2022/718/eng%402022-08-17/source.pdf",
+        "content_type": "application/json",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": true,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_012770",
+      "exchange_id": "hei_ex_000283",
+      "event_id": "hei_ev_010227",
+      "title": "Bitvavo mag de onderneming van LiteBit overnemen",
+      "publisher": "Autoriteit Consument & Markt",
+      "url": "https://www.acm.nl/nl/publicaties/bitvavo-mag-de-onderneming-van-litebit-overnemen-concentratiebesluit",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://www.acm.nl/nl/publicaties/bitvavo-mag-de-onderneming-van-litebit-overnemen-concentratiebesluit",
+        "normalized_url": "https://www.acm.nl/nl/publicaties/bitvavo-mag-de-onderneming-van-litebit-overnemen-concentratiebesluit",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://www.acm.nl/nl/publicaties/bitvavo-mag-de-onderneming-van-litebit-overnemen-concentratiebesluit",
+        "content_type": "text/html; charset=utf-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_012774",
+      "exchange_id": "hei_ex_000285",
+      "event_id": "hei_ev_010229",
+      "title": "Australian Securities and Investments Commission v Bit Trade Pty Ltd [2024] FCA 953",
+      "publisher": "Federal Court of Australia / ASIC",
+      "url": "https://download.asic.gov.au/media/ikmfvobk/24-186mr-asic-v-bit-trade-pty-ltd-judgment-23-august-2024.pdf",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://download.asic.gov.au/media/ikmfvobk/24-186mr-asic-v-bit-trade-pty-ltd-judgment-23-august-2024.pdf",
+        "normalized_url": "https://download.asic.gov.au/media/ikmfvobk/24-186mr-asic-v-bit-trade-pty-ltd-judgment-23-august-2024.pdf",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://download.asic.gov.au/media/ikmfvobk/24-186mr-asic-v-bit-trade-pty-ltd-judgment-23-august-2024.pdf",
+        "content_type": "application/pdf",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_010071",
+      "exchange_id": "hei_ex_000268",
+      "event_id": null,
+      "title": "LocalCryptos wind-down schedule",
+      "publisher": "BitKE",
+      "url": "https://bitcoinke.io/2022/10/localcryptos-shuts-down/",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://bitcoinke.io/2022/10/localcryptos-shuts-down/",
+        "normalized_url": "https://bitcoinke.io/2022/10/localcryptos-shuts-down/",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://bitcoinke.io/2022/10/localcryptos-shuts-down/",
+        "content_type": "text/html; charset=UTF-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_011661",
+      "exchange_id": "hei_ex_000783",
+      "event_id": null,
+      "title": "ForkDelta exchange discovery entry",
+      "publisher": "CoinPaprika",
+      "url": "https://api.coinpaprika.com/v1/exchanges",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://api.coinpaprika.com/v1/exchanges",
+        "normalized_url": "https://api.coinpaprika.com/v1/exchanges",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://api.coinpaprika.com/v1/exchanges",
+        "content_type": "application/json",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_012768",
+      "exchange_id": "hei_ex_000313",
+      "event_id": "hei_ev_010225",
+      "title": "CoinFLEX restructuring and Open Exchange rebrand announcement",
+      "publisher": "Leslie Lamb",
+      "url": "https://www.linkedin.com/posts/leslietlamb_openexchange-opnx-womeninweb3-activity-7039298570130178048-RKkm",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://www.linkedin.com/posts/leslietlamb_openexchange-opnx-womeninweb3-activity-7039298570130178048-RKkm",
+        "normalized_url": "https://www.linkedin.com/posts/leslietlamb_openexchange-opnx-womeninweb3-activity-7039298570130178048-RKkm",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://www.linkedin.com/posts/leslietlamb_openexchange-opnx-womeninweb3-activity-7039298570130178048-RKkm",
+        "content_type": "text/html; charset=utf-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_010076",
+      "exchange_id": "hei_ex_000007",
+      "event_id": null,
+      "title": "About Sushi",
+      "publisher": "Sushi",
+      "url": "https://www.sushi.com/faq/general/about-sushi/what-is-sushi",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://www.sushi.com/faq/general/about-sushi/what-is-sushi",
+        "normalized_url": "https://www.sushi.com/faq/general/about-sushi/what-is-sushi",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://www.sushi.com/faq/general/about-sushi/what-is-sushi",
+        "content_type": "text/html; charset=utf-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_012101",
+      "exchange_id": "hei_ex_000943",
+      "event_id": null,
+      "title": "Pool Party public mainnet volume API",
+      "publisher": "Send Foundation",
+      "url": "https://api-mainnet.cantonwallet.com/canton/pool-party/public/v1/volume?period=24h",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://api-mainnet.cantonwallet.com/canton/pool-party/public/v1/volume?period=24h",
+        "normalized_url": "https://api-mainnet.cantonwallet.com/canton/pool-party/public/v1/volume?period=24h",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://api-mainnet.cantonwallet.com/canton/pool-party/public/v1/volume?period=24h",
+        "content_type": "application/json",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_012105",
+      "exchange_id": "hei_ex_000945",
+      "event_id": null,
+      "title": "Temple Lightspeed public exchange ticker API",
+      "publisher": "Temple Digital Group",
+      "url": "https://api.templedigitalgroup.com/api/exchange/tickers",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://api.templedigitalgroup.com/api/exchange/tickers",
+        "normalized_url": "https://api.templedigitalgroup.com/api/exchange/tickers",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://api.templedigitalgroup.com/api/exchange/tickers",
+        "content_type": "application/json",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_012848",
+      "exchange_id": "hei_ex_000228",
+      "event_id": "hei_ev_010261",
+      "title": "BIP-928: Orderly Winddown of Balancer and Distribution of the Treasury",
+      "publisher": "Balancer Forum",
+      "url": "https://forum.balancer.fi/t/bip-928-orderly-winddown-of-balancer-and-distribution-of-the-treasury/7107/1",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://forum.balancer.fi/t/bip-928-orderly-winddown-of-balancer-and-distribution-of-the-treasury/7107/1",
+        "normalized_url": "https://forum.balancer.fi/t/bip-928-orderly-winddown-of-balancer-and-distribution-of-the-treasury/7107/1",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://forum.balancer.fi/t/bip-928-orderly-winddown-of-balancer-and-distribution-of-the-treasury/7107/1",
+        "content_type": "text/html; charset=utf-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_012849",
+      "exchange_id": "hei_ex_000228",
+      "event_id": "hei_ev_010261",
+      "title": "BIP-928 vote concluded: approved with 50% tetuBAL treatment",
+      "publisher": "Balancer Forum",
+      "url": "https://forum.balancer.fi/t/bip-928-orderly-winddown-of-balancer-and-distribution-of-the-treasury/7107/23",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://forum.balancer.fi/t/bip-928-orderly-winddown-of-balancer-and-distribution-of-the-treasury/7107/23",
+        "normalized_url": "https://forum.balancer.fi/t/bip-928-orderly-winddown-of-balancer-and-distribution-of-the-treasury/7107/23",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://forum.balancer.fi/t/bip-928-orderly-winddown-of-balancer-and-distribution-of-the-treasury/7107/23",
+        "content_type": "text/html; charset=utf-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_012851",
+      "exchange_id": "hei_ex_000348",
+      "event_id": "hei_ev_010262",
+      "title": "Extra Finance — Aero Upgrade: Important Notice for Extra Finance Users",
+      "publisher": "Extra Finance",
+      "url": "https://medium.com/@ExtraFinance/aero-upgrade-important-notice-for-extra-finance-users-13527f93bf65",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://medium.com/@ExtraFinance/aero-upgrade-important-notice-for-extra-finance-users-13527f93bf65",
+        "normalized_url": "https://medium.com/@ExtraFinance/aero-upgrade-important-notice-for-extra-finance-users-13527f93bf65",
+        "status": "http_error",
+        "http_status": 403,
+        "final_url": "https://medium.com/@ExtraFinance/aero-upgrade-important-notice-for-extra-finance-users-13527f93bf65",
+        "content_type": "text/html; charset=UTF-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": true
+    },
+    {
+      "evidence_id": "hei_src_012853",
+      "exchange_id": "hei_ex_001191",
+      "event_id": "hei_ev_010263",
+      "title": "Extra Finance — Aero Upgrade: Important Notice for Extra Finance Users",
+      "publisher": "Extra Finance",
+      "url": "https://medium.com/@ExtraFinance/aero-upgrade-important-notice-for-extra-finance-users-13527f93bf65",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://medium.com/@ExtraFinance/aero-upgrade-important-notice-for-extra-finance-users-13527f93bf65",
+        "normalized_url": "https://medium.com/@ExtraFinance/aero-upgrade-important-notice-for-extra-finance-users-13527f93bf65",
+        "status": "http_error",
+        "http_status": 403,
+        "final_url": "https://medium.com/@ExtraFinance/aero-upgrade-important-notice-for-extra-finance-users-13527f93bf65",
+        "content_type": "text/html; charset=UTF-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": true
+    },
+    {
+      "evidence_id": "hei_src_2026110601",
+      "exchange_id": "hei_ex_000753",
+      "event_id": "hei_ev_2026110601",
+      "title": "가상자산 출금 신청 방법 안내",
+      "publisher": "GOPAX Help Center",
+      "url": "https://streami.atlassian.net/wiki/spaces/GHC/pages/2396192794",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://streami.atlassian.net/wiki/spaces/GHC/pages/2396192794",
+        "normalized_url": "https://streami.atlassian.net/wiki/spaces/GHC/pages/2396192794",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://streami.atlassian.net/wiki/spaces/GHC/pages/2396192794",
+        "content_type": "text/html; charset=\"utf-8\"",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_26111801",
+      "exchange_id": "hei_ex_000015",
+      "event_id": "hei_ev_26111801",
+      "title": "MEXC to Wind Down Services for Users in the Netherlands",
+      "publisher": "MEXC",
+      "url": "https://www.mexc.com/announcements/article/mexc-to-wind-down-services-for-users-in-the-netherlands-17827791538881",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://www.mexc.com/announcements/article/mexc-to-wind-down-services-for-users-in-the-netherlands-17827791538881",
+        "normalized_url": "https://www.mexc.com/announcements/article/mexc-to-wind-down-services-for-users-in-the-netherlands-17827791538881",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://www.mexc.com/announcements/article/mexc-to-wind-down-services-for-users-in-the-netherlands-17827791538881",
+        "content_type": "text/html; charset=utf-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_26111802",
+      "exchange_id": "hei_ex_000015",
+      "event_id": "hei_ev_26111801",
+      "title": "MEXC Netherlands Service Wind-Down: Accessing Your Remaining Assets After Offboarding",
+      "publisher": "MEXC",
+      "url": "https://www.mexc.com/announcements/article/mexc-netherlands-service-wind-down-17827791539554",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://www.mexc.com/announcements/article/mexc-netherlands-service-wind-down-17827791539554",
+        "normalized_url": "https://www.mexc.com/announcements/article/mexc-netherlands-service-wind-down-17827791539554",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://www.mexc.com/announcements/article/mexc-netherlands-service-wind-down-17827791539554",
+        "content_type": "text/html; charset=utf-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_26111803",
+      "exchange_id": "hei_ex_000015",
+      "event_id": "hei_ev_26111802",
+      "title": "MEXC to Wind Down Services for Users in France",
+      "publisher": "MEXC",
+      "url": "https://www.mexc.com/zh-hans/announcements/article/mexc-to-wind-down-services-for-users-in-france-17827791539394",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://www.mexc.com/zh-hans/announcements/article/mexc-to-wind-down-services-for-users-in-france-17827791539394",
+        "normalized_url": "https://www.mexc.com/zh-hans/announcements/article/mexc-to-wind-down-services-for-users-in-france-17827791539394",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://www.mexc.com/zh-hans/announcements/article/mexc-to-wind-down-services-for-users-in-france-17827791539394",
+        "content_type": "text/html; charset=utf-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_26111804",
+      "exchange_id": "hei_ex_000015",
+      "event_id": "hei_ev_26111802",
+      "title": "MEXC France Wind-Down: Product Impact and Key Dates",
+      "publisher": "MEXC",
+      "url": "https://www.mexc.com/announcements/article/mexc-france-wind-down-17827791539681",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://www.mexc.com/announcements/article/mexc-france-wind-down-17827791539681",
+        "normalized_url": "https://www.mexc.com/announcements/article/mexc-france-wind-down-17827791539681",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://www.mexc.com/announcements/article/mexc-france-wind-down-17827791539681",
+        "content_type": "text/html; charset=utf-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    },
+    {
+      "evidence_id": "hei_src_26111805",
+      "exchange_id": "hei_ex_000015",
+      "event_id": "hei_ev_26111803",
+      "title": "MEXC Netherlands Service Wind-Down: Accessing Your Remaining Assets After Offboarding",
+      "publisher": "MEXC",
+      "url": "https://www.mexc.com/announcements/article/mexc-netherlands-service-wind-down-17827791539554",
+      "archived_url": null,
+      "source_check": {
+        "input_url": "https://www.mexc.com/announcements/article/mexc-netherlands-service-wind-down-17827791539554",
+        "normalized_url": "https://www.mexc.com/announcements/article/mexc-netherlands-service-wind-down-17827791539554",
+        "status": "ok",
+        "http_status": 200,
+        "final_url": "https://www.mexc.com/announcements/article/mexc-netherlands-service-wind-down-17827791539554",
+        "content_type": "text/html; charset=utf-8",
+        "error": null
+      },
+      "archive_check": null,
+      "source_finding_created": false,
+      "source_raw_only": false
+    }
+  ]
+}
