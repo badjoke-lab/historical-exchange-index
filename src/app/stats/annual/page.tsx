@@ -1,7 +1,16 @@
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
-import { buildAnnualStatsView, type AnnualStatsRow } from '../../../lib/stats/build-annual-stats'
+import {
+  buildAnnualStatsView,
+  RESTRICTION_EVENT_TYPES,
+  SHUTDOWN_EVENT_TYPES,
+  type AnnualStatsRow,
+} from '../../../lib/stats/build-annual-stats'
+import { loadEntities } from '../../../lib/data/load-entities'
+import { loadEvents } from '../../../lib/data/load-events'
+import { EntityLinks, entityYears } from '../../../components/stats/stats-record-list'
+import type { EventRecord } from '../../../lib/types/event'
 import { formatDate } from '../../../lib/utils/format-date'
 import styles from '../stats.module.css'
 
@@ -57,9 +66,60 @@ function YearHistogram({
   )
 }
 
+const EVENT_TYPE_LABELS: Record<string, string> = {
+  shutdown_announced: 'Shutdown announced',
+  shutdown_effective: 'Shutdown effective',
+  regulatory_action: 'Regulatory action',
+  withdrawal_suspended: 'Withdrawals suspended',
+  deposit_suspended: 'Deposits suspended',
+  trading_halted: 'Trading halted',
+}
+
 export default function AnnualStatsPage() {
   const annual = buildAnnualStatsView()
   const { totals, coverage, rows } = annual
+  // The records behind each year's counts, grouped from the same loaders
+  // and the same event-type definitions the table was computed from.
+  const entities = loadEntities()
+  const entityById = new Map(entities.map((entity) => [entity.id, entity]))
+  const events = loadEvents()
+  const yearOf = (value: string | null | undefined) => {
+    const match = value?.match(/(\d{4})/)
+    return match ? Number(match[1]) : null
+  }
+  const shutdownTypes = new Set<string>(SHUTDOWN_EVENT_TYPES)
+  const restrictionTypes = new Set<string>(RESTRICTION_EVENT_TYPES)
+  const byDateThenTitle = (a: EventRecord, b: EventRecord) =>
+    (a.event_date ?? '').localeCompare(b.event_date ?? '') || a.title.localeCompare(b.title)
+  const eventList = (list: EventRecord[]) => (
+    <ul>
+      {[...list].sort(byDateThenTitle).map((event) => {
+        const entity = entityById.get(event.exchange_id)
+        return (
+          <li key={event.id}>
+            {entity ? (
+              <Link href={`/exchange/${entity.slug}/`}>{entity.canonical_name}</Link>
+            ) : (
+              event.exchange_id
+            )}
+            {' — '}
+            {event.event_date} · {EVENT_TYPE_LABELS[event.event_type] ?? event.event_type} ·{' '}
+            {event.title}
+          </li>
+        )
+      })}
+    </ul>
+  )
+  const yearRecords = rows.map((row) => ({
+    row,
+    launches: entities.filter((entity) => yearOf(entity.launch_date) === row.year),
+    shutdowns: events.filter(
+      (event) => yearOf(event.event_date) === row.year && shutdownTypes.has(event.event_type),
+    ),
+    restrictions: events.filter(
+      (event) => yearOf(event.event_date) === row.year && restrictionTypes.has(event.event_type),
+    ),
+  }))
 
   const rowFor = (year: number): AnnualStatsRow | undefined => rows.find((row) => row.year === year)
   const sumRange = (from: number, to: number, pick: (row: AnnualStatsRow) => number): number =>
@@ -185,7 +245,7 @@ export default function AnnualStatsPage() {
             <tbody>
               {rows.map((row) => (
                 <tr key={row.year}>
-                  <td>{row.year}</td>
+                  <td><Link href={`#year-${row.year}`}>{row.year}</Link></td>
                   <td>{row.launches}</td>
                   <td>{row.shutdown_events}</td>
                   <td>{row.restriction_events}</td>
@@ -272,6 +332,55 @@ export default function AnnualStatsPage() {
           <Link href="/methodology">Methodology</Link> for how records are reviewed, and{' '}
           <Link href="/stats">Stats</Link> for the full registry snapshot.
         </p>
+      </section>
+
+      <section className="panel longform-panel" aria-labelledby="annual-records">
+        <h2 id="annual-records">The records behind each year</h2>
+        <p>
+          Every count in the table above opened up into the records themselves, year by year: the
+          exchanges whose recorded launch date falls in the year, the recorded shutdown events,
+          and the recorded service-restriction events, each linked to the exchange dossier where
+          the evidence sits. Shutdown and restriction rows are events, not distinct exchanges, so
+          one closure can appear as an announcement in one year and an effective date in another,
+          and a venue under repeated regulatory action appears once per recorded action.
+        </p>
+        <p>
+          The lists describe this reviewed registry of {totals.total_entities} entities and{' '}
+          {totals.total_events} events as of the snapshot generated{' '}
+          {formatDate(annual.generated_at)}, not the whole market. They are also only as complete
+          as the dating: {coverage.launch_date_unknown} entities have no recorded launch date and
+          therefore appear under no launch year, and {coverage.event_date_unknown} events have no
+          recorded event date and appear under no year at all. Events outside the shutdown and
+          restriction definitions, such as hacks and outages, are counted in the table&apos;s last
+          column but listed on <Link href="/incidents/">Incidents</Link> rather than repeated
+          here.
+        </p>
+        {yearRecords.map(({ row, launches, shutdowns, restrictions }) => (
+          <div key={row.year}>
+            <h3 id={`year-${row.year}`}>
+              {row.year}: {launches.length} dated launches, {shutdowns.length} shutdown events,{' '}
+              {restrictions.length} restriction events
+            </h3>
+            {launches.length > 0 ? (
+              <>
+                <h4>Launched in {row.year} ({launches.length})</h4>
+                <EntityLinks entities={launches} detail={entityYears} />
+              </>
+            ) : null}
+            {shutdowns.length > 0 ? (
+              <>
+                <h4>Shutdown events in {row.year} ({shutdowns.length})</h4>
+                {eventList(shutdowns)}
+              </>
+            ) : null}
+            {restrictions.length > 0 ? (
+              <>
+                <h4>Service-restriction events in {row.year} ({restrictions.length})</h4>
+                {eventList(restrictions)}
+              </>
+            ) : null}
+          </div>
+        ))}
       </section>
     </main>
   )

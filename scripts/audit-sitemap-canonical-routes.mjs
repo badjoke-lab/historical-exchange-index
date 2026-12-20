@@ -31,6 +31,7 @@ const STATIC_ROUTES = [
   '/compare/',
   '/stats/',
   '/stats/annual/',
+  '/stats/origins/',
   '/quality/',
   '/updates/',
   '/incidents/',

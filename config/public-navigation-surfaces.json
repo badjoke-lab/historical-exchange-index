@@ -13,7 +13,8 @@
     "analysis": [
       "/stats/",
       "/stats/annual/",
-      "/quality/"
+      "/quality/",
+      "/stats/origins/"
     ],
     "change": [
       "/updates/",
@@ -105,6 +106,10 @@
     [
       "/about/",
       "/data-use/"
+    ],
+    [
+      "/stats/",
+      "/stats/origins/"
     ]
   ]
 }
