@@ -3,7 +3,13 @@
     "id": "hei_ex_000520",
     "slug": "lfj",
     "canonical_name": "LFJ",
-    "aliases": ["Trader Joe", "Trader Joe DEX", "Joe DEX", "traderjoexyz.com", "lfj.gg"],
+    "aliases": [
+      "Trader Joe",
+      "Trader Joe DEX",
+      "Joe DEX",
+      "traderjoexyz.com",
+      "lfj.gg"
+    ],
     "type": "dex",
     "status": "active",
     "death_reason": null,
@@ -16,7 +22,7 @@
     "official_url_status": "live_verified",
     "archived_url": "https://web.archive.org/web/*/https://traderjoexyz.com/",
     "confidence": "medium",
-    "last_verified_at": "2026-06-14",
+    "last_verified_at": "2026-12-21",
     "notes": "Launch date is month-level for the original Trader Joe DEX. LFJ is modeled as the continuing identity of the same protocol rather than a separate successor entity."
   },
   "events": [
@@ -47,6 +53,20 @@
       "source_count": 3,
       "sort_order": 2,
       "notes": "Month-level rebrand marker. Modeled as an in-place brand change, not a terminal rebranded entity status."
+    },
+    {
+      "id": "hei_ev_26122103",
+      "exchange_id": "hei_ex_000520",
+      "event_type": "other",
+      "event_date": "2026-09-21",
+      "title": "LFJ announced a withdrawal-only shift for Monad Liquidity Book and JOE staking",
+      "description": "On 2026-09-21 LFJ announced that Liquidity Book and JOE staking on Monad were shifting to withdrawal-only mode, with existing positions remaining withdrawable at any time and no withdrawal deadline stated. LFJ said it was consolidating its Monad presence around POE PropAMM, its proprietary market-making product on that chain, which it said remained fully operational; a week later it was still announcing POE vault rewards on Monad. The change covers two products on one chain, not the protocol: LFJ continues to operate its multichain exchange, and its documentation still describes JOE staking on Avalanche as open.",
+      "confidence": "medium",
+      "impact_level": "medium",
+      "event_status_effect": "active",
+      "source_count": 4,
+      "sort_order": 3,
+      "notes": "Chain- and product-level contraction, so the entity stays active and neither limited nor dead applies. The date is the announcement date: LFJ wrote that the products 'are shifting' and gave no effective time or completion date, and no completion notice followed, so this record does not assert that the shift finished on that day. What could be checked afterwards fits the announcement rather than proving it. POE rewards on Monad continued a week later, and the Monad Liquidity Book (Joe V2.2) value tracked by DefiLlama fell by roughly three fifths in the week after the announcement and kept falling, though price moves are not separated from withdrawals in that series. The official application renders client-side and its Monad pool and staking screens could not be read, so a withdrawal-only display in the app was not directly observed, and whether swaps stopped or only new liquidity and staking did, and whether the restriction sits in the interface or the contracts, is not settled by the announcement. Fees, incentives, a withdrawal deadline and the final handling of remaining liquidity were not addressed. The Monad deployment itself and POE's launch are not yet recorded in this registry, which is why the contraction arrives before the expansion it contracts."
     }
   ],
   "evidence": [
@@ -124,6 +144,66 @@
       "reliability": "high",
       "claim_scope": "ownership",
       "notes": "Official brand documentation used to connect the Trader Joe and LFJ identities."
+    },
+    {
+      "id": "hei_src_26122107",
+      "exchange_id": "hei_ex_000520",
+      "event_id": "hei_ev_26122103",
+      "source_type": "official_social",
+      "title": "Protocol update: Liquidity Book and JOE staking on Monad are shifting to withdrawal-only mode",
+      "url": "https://x.com/LFJ_gg/status/2101998997166563572",
+      "publisher": "LFJ",
+      "published_at": "2026-09-21",
+      "archived_url": null,
+      "accessed_at": "2026-12-21",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "The announcement itself, read in full through X's own oEmbed response because the post page returns only an application shell without a login. LFJ wrote: 'PROTOCOL UPDATE: Liquidity Book and JOE staking on Monad are shifting to withdrawal-only mode. Existing positions can be withdrawn at any time. LFJ is consolidating our Monad footprint to focus on POE PropAMM, which remains fully operational.' The official documentation's ecosystem links page lists @LFJ_gg as the LFJ account, which is what ties the post to the protocol. No archived capture of the post exists, so the wording is kept here. The post carries an image whose text was not read, and the same announcement appears in no other official channel: the documentation, the Substack, Medium and Monad's own site carry nothing on it."
+    },
+    {
+      "id": "hei_src_26122108",
+      "exchange_id": "hei_ex_000520",
+      "event_id": "hei_ev_26122103",
+      "source_type": "news_article",
+      "title": "Protocol Update: Liquidity Book and JOE Staking on Monad Are Shifting to Withdrawal-Only Mode",
+      "url": "https://rawchain.info/protocol-update-liquidity-book-and-joe-staking-on-monad-are",
+      "publisher": "RawChain",
+      "published_at": "2026-09-21",
+      "archived_url": null,
+      "accessed_at": "2026-12-21",
+      "reliability": "medium",
+      "claim_scope": "event",
+      "notes": "Contemporary republication of the same announcement on the day it was made, kept as a second, independently reachable copy of the wording and as the source that pointed to the original post. It adds no reporting of its own, so the event rests on the official post rather than on this article."
+    },
+    {
+      "id": "hei_src_26122109",
+      "exchange_id": "hei_ex_000520",
+      "event_id": "hei_ev_26122103",
+      "source_type": "official_social",
+      "title": "Another week of POE rewards on Monad",
+      "url": "https://x.com/LFJ_gg/status/2104579369272533268",
+      "publisher": "LFJ",
+      "published_at": "2026-09-28",
+      "archived_url": null,
+      "accessed_at": "2026-12-21",
+      "reliability": "high",
+      "claim_scope": "status",
+      "notes": "Seven days after the announcement LFJ was still promoting rewards for depositors into the POE PropAMM vault on Monad, which shows the 'POE remains fully operational' half of the announcement as an operating state rather than an intention. It says nothing about Liquidity Book or staking, so it does not confirm the withdrawal-only side."
+    },
+    {
+      "id": "hei_src_26122110",
+      "exchange_id": "hei_ex_000520",
+      "event_id": "hei_ev_26122103",
+      "source_type": "official_statement",
+      "title": "Introduction to POE",
+      "url": "https://developers.lfj.gg/poe/introduction-to-poe",
+      "publisher": "LFJ",
+      "published_at": null,
+      "archived_url": null,
+      "accessed_at": "2026-12-21",
+      "reliability": "high",
+      "claim_scope": "status",
+      "notes": "Current developer documentation, read on 2026-12-21, giving POE's deployments as Monad and Avalanche C-Chain with live pool discovery, pricing, liquidity and swap integration guides. It supports the entity staying active with a Monad product in operation. The general documentation still describes LFJ as deployed on Monad and other chains without mentioning the Liquidity Book contraction, and its JOE staking page listed only Avalanche and Arbitrum (withdraw only) well before the announcement, so neither page is evidence that the shift was carried out."
     }
   ]
 }
