@@ -195,9 +195,25 @@ export default async function ExchangeDetailPage({ params }: DetailPageProps) {
     },
   }
 
-  const sideEntities = loadEntities()
+  const allEntities = loadEntities()
+  const sideEntities = allEntities
     .filter((item) => (isDeadSide ? DEAD_SIDE.has(item.status) : ACTIVE_SIDE.has(item.status)))
     .sort(isDeadSide ? sortDeadSide : sortActiveSide)
+
+  // Recorded lineage only: the predecessor and successor this record names,
+  // plus earlier records whose successor pointer leads here. A venue that
+  // absorbed several services cannot name them all in one predecessor field,
+  // so the reverse pointers are what make those links visible from this page.
+  const predecessor = entity.predecessor_id
+    ? allEntities.find((item) => item.id === entity.predecessor_id) ?? null
+    : null
+  const successor = entity.successor_id
+    ? allEntities.find((item) => item.id === entity.successor_id) ?? null
+    : null
+  const earlierRecords = allEntities
+    .filter((item) => item.successor_id === entity.id && item.id !== predecessor?.id)
+    .sort((a, b) => a.canonical_name.localeCompare(b.canonical_name))
+  const hasLineage = Boolean(predecessor || successor || earlierRecords.length > 0)
 
   const currentIndex = sideEntities.findIndex((item) => item.slug === entity.slug)
   const prevEntity = currentIndex > 0 ? sideEntities[currentIndex - 1] : null
@@ -455,6 +471,57 @@ export default async function ExchangeDetailPage({ params }: DetailPageProps) {
               )}
             </div>
           </div>
+
+          {hasLineage ? (
+            <div className="section">
+              <h4>Predecessor and successor records</h4>
+              <p className="muted" style={{ marginTop: 0, lineHeight: 1.65 }}>
+                The registry keeps each historical identity as its own record, so an acquisition,
+                merger, or rebrand links records together instead of redirecting one into
+                another. These are the lineage links recorded for {entity.canonical_name}; the
+                timeline and evidence above explain what happened between them.
+              </p>
+              <div className="fact-grid">
+                {predecessor ? (
+                  <div className="fact">
+                    <div className="k">Predecessor</div>
+                    <div className="v">
+                      <Link className="subtle-link" href={`/exchange/${predecessor.slug}/`}>
+                        {predecessor.canonical_name}
+                      </Link>
+                      {' — '}
+                      {getStatusLabel(predecessor.status)}
+                    </div>
+                  </div>
+                ) : null}
+                {successor ? (
+                  <div className="fact">
+                    <div className="k">Successor</div>
+                    <div className="v">
+                      <Link className="subtle-link" href={`/exchange/${successor.slug}/`}>
+                        {successor.canonical_name}
+                      </Link>
+                      {' — '}
+                      {getStatusLabel(successor.status)}
+                    </div>
+                  </div>
+                ) : null}
+                {earlierRecords.map((item) => (
+                  <div className="fact" key={item.id}>
+                    <div className="k">Earlier record linked here</div>
+                    <div className="v">
+                      <Link className="subtle-link" href={`/exchange/${item.slug}/`}>
+                        {item.canonical_name}
+                      </Link>
+                      {' — '}
+                      {getStatusLabel(item.status)}
+                      {item.death_date ? `, ${item.death_date.slice(0, 4)}` : ''}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           <div className="section">
             <h4>Related records</h4>

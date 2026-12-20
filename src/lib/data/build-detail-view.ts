@@ -36,12 +36,31 @@ function relatedScore(base: EntityRecord, candidate: EntityRecord): number {
   return score
 }
 
+function referenceYear(entity: EntityRecord): number | null {
+  const date = entity.death_date ?? entity.launch_date
+  if (!date) return null
+  const year = Number.parseInt(date.slice(0, 4), 10)
+  return Number.isFinite(year) ? year : null
+}
+
 function buildRelatedEntities(all: EntityRecord[], entity: EntityRecord): EntityRecord[] {
+  const baseYear = referenceYear(entity)
   return all
     .filter((item) => item.id !== entity.id)
-    .map((item) => ({ item, score: relatedScore(entity, item) }))
+    .map((item) => {
+      const year = referenceYear(item)
+      // Undated records sort after dated ones at the same score instead of
+      // being treated as year zero.
+      const yearDistance =
+        baseYear !== null && year !== null ? Math.abs(year - baseYear) : Number.MAX_SAFE_INTEGER
+      return { item, score: relatedScore(entity, item), yearDistance }
+    })
     .sort((a, b) => {
       if (a.score !== b.score) return b.score - a.score
+      // Scores tie constantly, and breaking those ties by name alone pointed
+      // most records at the same few alphabetically early exchanges. The
+      // nearest era is both more useful to a reader and spreads the links.
+      if (a.yearDistance !== b.yearDistance) return a.yearDistance - b.yearDistance
       return a.item.canonical_name.localeCompare(b.item.canonical_name)
     })
     .slice(0, 4)
