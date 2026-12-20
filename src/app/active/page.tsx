@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import LocalizedPageHeader from '../../components/layout/localized-page-header'
 import ActiveExplorerClient from '../../components/registry/active-explorer-client'
+import StaticRegistryIndex from '../../components/registry/static-registry-index'
 import { loadEntities } from '../../lib/data/load-entities'
 import {
   buildLocalizedPageMetadata,
@@ -83,6 +84,8 @@ export default function ActivePage() {
       >
         <ActiveExplorerClient entities={entities} summary={summary} />
       </Suspense>
+
+      <StaticRegistryIndex entities={entities} side="active" />
     </main>
   )
 }
