@@ -1,4 +1,7 @@
 import type { Metadata } from 'next'
+import { loadEntities } from '../../lib/data/load-entities'
+import { loadEvents } from '../../lib/data/load-events'
+import { loadEvidence } from '../../lib/data/load-evidence'
 import { CONTACT_HREF } from '../../lib/site-constants'
 
 export const metadata: Metadata = {
@@ -10,15 +13,30 @@ export const metadata: Metadata = {
   },
 }
 
+function formatCount(value: number): string {
+  return value.toLocaleString('en-US')
+}
+
 export default function DataUsePage() {
+  // Counts come from the same reviewed registry the public pages and
+  // machine-readable files are built from, so this page cannot drift
+  // behind the data the way hand-written figures did.
+  const entities = loadEntities()
+  const events = loadEvents()
+  const evidence = loadEvidence()
+  const launchDateKnown = entities.filter((entity) => entity.launch_date).length
+  const deathDateKnown = entities.filter((entity) => entity.death_date).length
+  const undatedEvents = events.filter((event) => !event.event_date).length
+
   return (
     <main className="longform">
       <section className="panel longform-panel">
         <p className="muted">Data use</p>
         <h1 style={{ marginTop: 0, fontSize: '34px' }}>Data use for organisations</h1>
         <p className="muted" style={{ lineHeight: 1.75, maxWidth: '80ch' }}>
-          Historical Exchange Index (HEI) is a reviewed historical registry of crypto exchanges: 1,075 exchange
-          entities, 1,164 timeline events, and 4,162 evidence records. This page explains what organisations can
+          Historical Exchange Index (HEI) is a reviewed historical registry of crypto exchanges:{' '}
+          {formatCount(entities.length)} exchange entities, {formatCount(events.length)} timeline events, and{' '}
+          {formatCount(evidence.length)} evidence records. This page explains what organisations can
           use, what stays free, what a paid engagement would add, and how to ask. It is an information page, not a
           sales offer: no product is on sale yet, and any price range mentioned in HEI planning material is a
           hypothesis for discussion, not a final sales price.
@@ -89,11 +107,11 @@ export default function DataUsePage() {
           <div className="fact-grid">
             <div className="fact">
               <div className="k">Scope</div>
-              <div className="v">1,075 entities, 1,164 events, and 4,162 evidence records. HEI is an evidence-based registry assembled by this project, not a census of every exchange that has ever existed.</div>
+              <div className="v">{formatCount(entities.length)} entities, {formatCount(events.length)} events, and {formatCount(evidence.length)} evidence records. HEI is an evidence-based registry assembled by this project, not a census of every exchange that has ever existed.</div>
             </div>
             <div className="fact">
               <div className="k">Missing data, shown openly</div>
-              <div className="v">A launch date is recorded for 464 of 1,075 entities, so 611 entities are excluded from launch-by-year counts. A death date is recorded for 224 entities. 12 of 1,164 events have no recorded event date. Unknown values stay unknown instead of being forced.</div>
+              <div className="v">A launch date is recorded for {formatCount(launchDateKnown)} of {formatCount(entities.length)} entities, so {formatCount(entities.length - launchDateKnown)} entities are excluded from launch-by-year counts. A death date is recorded for {formatCount(deathDateKnown)} entities. {formatCount(undatedEvents)} of {formatCount(events.length)} events have no recorded event date. Unknown values stay unknown instead of being forced.</div>
             </div>
             <div className="fact">
               <div className="k">Update frequency</div>
