@@ -371,7 +371,9 @@ function classifyOrigin(value: string | null | undefined): { kind: 'strict' | 'b
   }
 
   if (lower.includes('ecosystem')) {
-    return { kind: 'bucket', key: 'ecosystem', label: raw }
+    // Every ecosystem value shares this bucket, so the label must not be
+    // whichever raw value happened to be classified first.
+    return { kind: 'bucket', key: 'ecosystem', label: 'Chain / ecosystem-level' }
   }
 
   if (lower.includes('region')) {

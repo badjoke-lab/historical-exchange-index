@@ -2,6 +2,8 @@ import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import { buildStatsView } from '../../lib/stats/build-stats'
+import { loadEntities } from '../../lib/data/load-entities'
+import { EntityLinks, entityYears } from '../../components/stats/stats-record-list'
 import type {
   StatsBreakdownItem,
   StatsMetricItem,
@@ -496,6 +498,21 @@ function DisclosureSection({
 
 export default function StatsPage() {
   const { snapshot, history } = buildStatsView()
+  // The records behind the death-reason breakdown, grouped from the same
+  // loader the counts come from and in the breakdown's own order, so a
+  // heading count and its list cannot disagree.
+  const deadSideEntities = loadEntities().filter((entity) =>
+    ['dead', 'merged', 'acquired', 'rebranded'].includes(entity.status),
+  )
+  const deathReasonGroups = snapshot.dead_analysis.death_reason_breakdown
+    .map((item) => ({
+      item,
+      entities: deadSideEntities.filter(
+        (entity) => (entity.death_reason ?? 'unknown') === item.key,
+      ),
+    }))
+    .filter((group) => group.entities.length > 0)
+  const undatedDeadSide = deadSideEntities.filter((entity) => !entity.death_date).length
   const hasSnapshotHistory = history.snapshots.length > 1
 
   const activeSummaryItems: StatsMetricItem[] = [
@@ -574,6 +591,7 @@ export default function StatsPage() {
 
           <div className={styles.headerActions}>
             <Link className="btn" href="/stats/annual">Annual statistics</Link>
+            <Link className="btn" href="/stats/origins">Countries &amp; origins</Link>
             <Link className="btn" href="/methodology">Methodology</Link>
             <a className="btn btn-primary" href={CONTACT_HREF} target="_blank" rel="noreferrer">
               Submit correction
@@ -701,6 +719,9 @@ export default function StatsPage() {
           <div className={styles.subsection}>
             <h4>Death reason breakdown</h4>
             <BarList items={snapshot.dead_analysis.death_reason_breakdown} limit={10} />
+            <p className={styles.note}>
+              <Link href="#death-reason-records">See the exchange records behind each reason</Link>
+            </p>
           </div>
           <div className={styles.subsection}>
             <h4>Death year distribution</h4>
@@ -784,6 +805,45 @@ export default function StatsPage() {
         </section>
       </section>
 
+
+      <section className="panel longform-panel" aria-labelledby="death-reason-records">
+        <h2 id="death-reason-records">
+          The {deadSideEntities.length} dead-side exchange records by recorded end reason
+        </h2>
+        <p>
+          This is the death reason breakdown above opened up into the records themselves: every
+          reviewed dead-side exchange in the registry, grouped by the end reason recorded for it
+          and linked to its dossier. Dead-side covers more than shutdowns, so merger, acquisition,
+          and rebrand appear alongside hack, insolvency, regulation, and voluntary shutdown, and a
+          group is not a count of businesses that failed. The reason is the registry&apos;s
+          reviewed classification of how the venue ended, based on the evidence on each record
+          page; where the evidence does not settle a cause, the record stays under Unknown rather
+          than being assigned one.
+        </p>
+        <p>
+          The figures describe this reviewed registry of {snapshot.totals.total_entities}{' '}
+          entities as of the snapshot generated {formatDate(snapshot.generated_at)}, not every
+          exchange that has ever operated, and a group&apos;s size partly reflects where evidence
+          coverage is deepest. Dates are incomplete: {undatedDeadSide} of the{' '}
+          {deadSideEntities.length} dead-side records have no recorded terminal date, and a launch
+          date is recorded for{' '}
+          {snapshot.coverage.date_known.find((item) => item.key === 'launch_date_known')?.note ??
+            'only part of the registry'}
+          , so the years shown beside a name are absent where the record has none. The same
+          records are grouped by terminal year on <Link href="/dead/">Dead exchanges</Link>, by
+          launch and event year in <Link href="/stats/annual">Annual statistics</Link>, and by
+          recorded country or origin in <Link href="/stats/origins">Countries &amp; origins</Link>.
+        </p>
+        {deathReasonGroups.map(({ item, entities }) => (
+          <div key={item.key}>
+            <h3 id={`death-reason-${item.key}`}>
+              {item.label} ({entities.length})
+            </h3>
+            <EntityLinks entities={entities} detail={entityYears} />
+          </div>
+        ))}
+      </section>
+
       <SectionHeading title="Deep breakdowns" note="Lower-priority drilldowns. These remain available without competing with the core analysis layer." />
 
       <div className={styles.disclosureStack}>
@@ -791,6 +851,11 @@ export default function StatsPage() {
           title="Country / origin"
           description="Strict-country counts are separated from bucketed origin values such as Global or ecosystem-level origins."
         >
+          <p className={styles.note}>
+            Every record is listed under its recorded country or origin on{' '}
+            <Link href="/stats/origins">Countries &amp; origins</Link>, including the
+            ecosystem-level and global values that the charts below bucket together.
+          </p>
           <div className={styles.subsectionCompactWide}>
             <h4>Strict country</h4>
             <BarList items={snapshot.country_origin.strict_countries} limit={8} emptyLabel="No strict-country values yet" />
