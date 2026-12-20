@@ -3,21 +3,25 @@
     "id": "hei_ex_000400",
     "slug": "bladeswap",
     "canonical_name": "BladeSwap",
-    "aliases": ["BladeSwap AMM", "BladeSwap CL", "bladeswap.xyz"],
+    "aliases": [
+      "BladeSwap AMM",
+      "BladeSwap CL",
+      "bladeswap.xyz"
+    ],
     "type": "dex",
-    "status": "active",
-    "death_reason": null,
+    "status": "dead",
+    "death_reason": "chain_failure",
     "launch_date": null,
-    "death_date": null,
+    "death_date": "2026-11-04",
     "country_or_origin": "Blast ecosystem",
-    "summary": "Blast ecosystem DEX/protocol candidate represented by CoinGecko and DefiLlama rows. HEI treats BladeSwap, BladeSwap AMM, and BladeSwap CL rows as one protocol-level DEX entity for v0.",
+    "summary": "Blast-native decentralized exchange whose only verified deployment was on the Blast layer 2. Blast announced a wind-down on October 2, 2026, closed its normal withdrawal interface on October 26, and confirmed on November 4 that the network had shut down, leaving only an Ethereum fund-recovery site. No verified BladeSwap redeployment on another chain was found.",
     "official_url_original": "https://bladeswap.xyz/",
     "official_domain_original": "bladeswap.xyz",
     "official_url_status": "live_verified",
     "archived_url": "https://web.archive.org/web/*/https://bladeswap.xyz/",
     "confidence": "medium",
-    "last_verified_at": "2026-06-02",
-    "notes": "Added from verified-unadded rows hei_unadded_0351 through hei_unadded_0353 as one entity to avoid AMM/CL duplication."
+    "last_verified_at": "2026-12-21",
+    "notes": "Added from verified-unadded rows hei_unadded_0351 through hei_unadded_0353 as one entity to avoid AMM/CL duplication. HEI treats the protocol as dead with chain_failure, following the Ascent Exchange precedent, because the only verified production venue was on Blast and that chain was discontinued. This does not assert that the BladeSwap operators formally announced a shutdown, and no operator statement was found; the death date is the date Blast confirmed its network had shut down, not a BladeSwap announcement date. Recovery through blast.io covers ETH, WETH and USDB balances and unfinished withdrawals, and does not by itself establish what happened to liquidity positions inside BladeSwap contracts."
   },
   "events": [
     {
@@ -47,6 +51,20 @@
       "source_count": 2,
       "sort_order": 2,
       "notes": "HEI does not assign BladeSwap a death date from the Blast announcement alone. Final status should be rechecked when the Blast chain and interface shutdown becomes effective."
+    },
+    {
+      "id": "hei_ev_26122101",
+      "exchange_id": "hei_ex_000400",
+      "event_type": "chain_shutdown_impact",
+      "event_date": "2026-11-04",
+      "title": "Blast shutdown ended BladeSwap's verified deployment",
+      "description": "Blast confirmed on November 4, 2026 that its layer 2 had shut down, after announcing the wind-down on October 2 and closing the normal withdrawal interface on October 26. The operator directed users with remaining funds to a recovery website on Ethereum, to remain active for 12 months with a final support date of November 4, 2027. Read on December 21, 2026, blast.io serves only that fund-recovery interface, which claims ETH, WETH and USDB held on Blast, plus unfinished withdrawals, on Ethereum mainnet; the former bridge path returns 404. BladeSwap was a Blast-native DEX with no other verified deployment, and no migration to another chain was found. Its website still serves an application shell, with no migration notice, but the network that shell traded on no longer runs.",
+      "confidence": "high",
+      "impact_level": "critical",
+      "event_status_effect": "dead",
+      "source_count": 3,
+      "sort_order": 3,
+      "notes": "This is the effective-shutdown recheck the October 2 wind-down event deferred. The November 4 confirmation was made in an official Blast X post whose full text HEI could not retrieve directly, so the date rests on contemporary reporting of that post, while the shutdown itself is confirmed first-party by the recovery-only state of blast.io. No source gives the exact time the sequencer stopped. HEI does not assert that users lost funds in this protocol, or that its operators announced a closure."
     }
   ],
   "evidence": [
@@ -124,6 +142,51 @@
       "reliability": "medium",
       "claim_scope": "event",
       "notes": "Independent coverage corroborating the Blast wind-down and user-withdrawal process."
+    },
+    {
+      "id": "hei_src_26122101",
+      "exchange_id": "hei_ex_000400",
+      "event_id": "hei_ev_26122101",
+      "source_type": "official_statement",
+      "title": "Blast Fund Recovery",
+      "url": "https://blast.io/",
+      "publisher": "Blast",
+      "published_at": null,
+      "archived_url": "https://web.archive.org/web/*/https://blast.io/",
+      "accessed_at": "2026-12-21",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "First-party current state, read on 2026-12-21: blast.io serves only a fund-recovery interface claiming ETH, WETH and USDB held on Blast, plus unfinished withdrawals, on Ethereum mainnet. The former /bridge path returns 404. This confirms the network is closed independently of reporting."
+    },
+    {
+      "id": "hei_src_26122102",
+      "exchange_id": "hei_ex_000400",
+      "event_id": "hei_ev_26122101",
+      "source_type": "news_article",
+      "title": "Blast shutdown opens Ethereum fund recovery",
+      "url": "https://defiprime.com/blast-shuts-down-opens-ethereum-recovery",
+      "publisher": "DefiPrime",
+      "published_at": "2026-11-04",
+      "archived_url": "https://web.archive.org/web/*/https://defiprime.com/blast-shuts-down-opens-ethereum-recovery",
+      "accessed_at": "2026-12-21",
+      "reliability": "medium",
+      "claim_scope": "event",
+      "notes": "Contemporary reporting of the official Blast post confirming the L2 had shut down on 2026-11-04, with a recovery website active for 12 months to a final support date of 2027-11-04, following the 2026-10-02 wind-down announcement and 2026-10-26 normal-interface deadline. HEI could not retrieve the X post itself."
+    },
+    {
+      "id": "hei_src_26122103",
+      "exchange_id": "hei_ex_000400",
+      "event_id": "hei_ev_26122101",
+      "source_type": "official_statement",
+      "title": "BladeSwap application shell after the Blast shutdown",
+      "url": "https://app.bladeswap.xyz/",
+      "publisher": "BladeSwap",
+      "published_at": null,
+      "archived_url": "https://web.archive.org/web/*/https://app.bladeswap.xyz/",
+      "accessed_at": "2026-12-21",
+      "reliability": "high",
+      "claim_scope": "status",
+      "notes": "Read on 2026-12-21: bladeswap.xyz still redirects to an application shell, but the shell carries no migration or successor-chain notice and its only verified deployment was on the shut-down Blast network. The shell being reachable is not evidence of a working venue."
     }
   ]
 }
