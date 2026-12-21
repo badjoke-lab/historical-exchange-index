@@ -226,8 +226,8 @@ Reviewed counts re-derived on 2026-09-25 from the current reviewed bundle state 
 
 ```text
 Entities: 1077
-Events:   1191
-Evidence: 4228
+Events:   1193
+Evidence: 4233
 ```
 
 These numbers remain a checkpoint only. Re-derive them after later reviewed growth instead of copying them forward blindly.
