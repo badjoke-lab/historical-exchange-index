@@ -66,15 +66,79 @@ function getUrlStatusLabel(status: string | null | undefined) {
     : 'Unknown'
 }
 
-function buildMetadataDescription(entity: ReturnType<typeof loadEntities>[number]) {
+// Record metadata is built only from fields this record actually holds.
+// The previous template promised timeline events and archived URLs on every
+// page, including the many records that have neither, printed
+// "Death reason: unknown", and left out the years and the summary that make
+// one exchange distinguishable from another in a search result. Years are
+// deliberately year-only: a large share of launch dates are recorded as
+// January 1 placeholders, so an exact date here would invent precision the
+// record does not have.
+function recordYears(entity: ReturnType<typeof loadEntities>[number]) {
+  const launchYear = entity.launch_date ? entity.launch_date.slice(0, 4) : null
+  const deathYear = entity.death_date ? entity.death_date.slice(0, 4) : null
+  const span =
+    launchYear && deathYear ? (launchYear === deathYear ? launchYear : `${launchYear}–${deathYear}`) : null
+  return { launchYear, deathYear, span }
+}
+
+function buildMetadataTitle(entity: ReturnType<typeof loadEntities>[number]) {
   const statusLabel = getStatusLabel(entity.status).toLowerCase()
-  const typeLabel = entity.type ? entity.type.toUpperCase() : 'UNKNOWN'
-  const origin = entity.country_or_origin ? ` from ${entity.country_or_origin}` : ''
-  const deathReason = entity.death_reason ? ` Death reason: ${getDeathReasonLabel(entity.death_reason).toLowerCase()}.` : ''
+  const { launchYear, deathYear, span } = recordYears(entity)
+  const years = span ? `, ${span}` : deathYear ? ` in ${deathYear}` : launchYear ? `, launched ${launchYear}` : ''
 
-  const article = /^[aeiou]/i.test(statusLabel) ? 'an' : 'a'
+  return `${entity.canonical_name}: ${statusLabel}${years} — crypto exchange record`
+}
 
-  return `Historical record for ${entity.canonical_name}, ${article} ${statusLabel} ${typeLabel} crypto exchange${origin}, with timeline events, archived URLs, and evidence links.${deathReason}`
+function buildMetadataDescription(
+  entity: ReturnType<typeof loadEntities>[number],
+  eventCount: number,
+  evidenceCount: number,
+) {
+  const statusLabel = getStatusLabel(entity.status).toLowerCase()
+  const { launchYear, deathYear, span } = recordYears(entity)
+  const parts = span
+    ? [span, statusLabel]
+    : deathYear
+      ? [`${statusLabel} in ${deathYear}`]
+      : launchYear
+        ? [statusLabel, `launched ${launchYear}`]
+        : [statusLabel]
+
+  // Only a dead record carries a death reason worth stating. "Unknown" is the
+  // absence of a finding, and rebranded/acquired/merged records would merely
+  // repeat their own status.
+  if (entity.status === 'dead' && entity.death_reason && entity.death_reason !== 'unknown') {
+    parts.push(getDeathReasonLabel(entity.death_reason).toLowerCase())
+  }
+  if (entity.country_or_origin && !['global', 'unknown'].includes(entity.country_or_origin.toLowerCase())) {
+    parts.push(entity.country_or_origin)
+  }
+
+  const prefix = `${entity.canonical_name} (${parts.join(', ')}): `
+  const counts = [
+    eventCount > 0 ? `${eventCount} timeline event${eventCount === 1 ? '' : 's'}` : null,
+    `${evidenceCount} evidence link${evidenceCount === 1 ? '' : 's'}`,
+  ].filter((value): value is string => value !== null)
+  const suffix = ` Record: ${counts.join(' and ')}.`
+
+  // The record's own summary is what differs between pages, so it gets the
+  // remaining room. The counts are reserved first, because trimming the
+  // assembled string instead would cut them off exactly on the records with
+  // the longest summaries.
+  const budget = 300 - prefix.length - suffix.length
+  let summary = entity.summary.replace(/\s+/g, ' ').trim()
+  if (summary.length > budget) {
+    const cut = summary.slice(0, budget)
+    const sentenceEnds = [...cut.matchAll(/[.!?](?=\s)/g)]
+    const lastSentence = sentenceEnds.at(-1)
+    summary =
+      lastSentence && (lastSentence.index ?? 0) + 1 >= budget * 0.8
+        ? cut.slice(0, (lastSentence.index ?? 0) + 1)
+        : `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[ ,;:]+$/, '')}…`
+  }
+
+  return `${prefix}${summary}${suffix}`
 }
 
 export function generateStaticParams() {
@@ -98,9 +162,8 @@ export async function generateMetadata({ params }: DetailPageProps): Promise<Met
   }
 
   const { entity } = detail
-  const statusLabel = getStatusLabel(entity.status)
-  const description = buildMetadataDescription(entity)
-  const title = `${entity.canonical_name} — ${statusLabel} crypto exchange record`
+  const description = buildMetadataDescription(entity, detail.events.length, detail.evidence.length)
+  const title = buildMetadataTitle(entity)
   const url = `/exchange/${entity.slug}/`
 
   return {
@@ -150,13 +213,13 @@ export default async function ExchangeDetailPage({ params }: DetailPageProps) {
   const { entity, events, evidence, relatedEntities, prefersArchive } = detail
   const isDeadSide = DEAD_SIDE.has(entity.status)
   const canonicalUrl = `${SITE_URL}/exchange/${entity.slug}/`
-  const pageDescription = buildMetadataDescription(entity)
+  const pageDescription = buildMetadataDescription(entity, events.length, evidence.length)
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     '@id': canonicalUrl,
     url: canonicalUrl,
-    name: `${entity.canonical_name} — ${getStatusLabel(entity.status)} crypto exchange record`,
+    name: buildMetadataTitle(entity),
     description: pageDescription,
     isPartOf: {
       '@type': 'WebSite',
@@ -168,6 +231,13 @@ export default async function ExchangeDetailPage({ params }: DetailPageProps) {
       name: entity.canonical_name,
       alternateName: entity.aliases.length > 0 ? entity.aliases : undefined,
       description: entity.summary,
+      // Year-only for the same reason as the visible metadata: many launch
+      // dates are January 1 placeholders. A dissolution year is claimed only
+      // for dead records, since an acquired or rebranded venue did not
+      // necessarily cease to exist on its recorded end date.
+      foundingDate: entity.launch_date ? entity.launch_date.slice(0, 4) : undefined,
+      dissolutionDate:
+        entity.status === 'dead' && entity.death_date ? entity.death_date.slice(0, 4) : undefined,
     },
     dateModified: entity.last_verified_at,
     breadcrumb: {
@@ -183,7 +253,7 @@ export default async function ExchangeDetailPage({ params }: DetailPageProps) {
           '@type': 'ListItem',
           position: 2,
           name: isDeadSide ? 'Dead Exchanges' : 'Active Exchanges',
-          item: `${SITE_URL}${isDeadSide ? '/dead' : '/active'}`,
+          item: `${SITE_URL}${isDeadSide ? '/dead/' : '/active/'}`,
         },
         {
           '@type': 'ListItem',
