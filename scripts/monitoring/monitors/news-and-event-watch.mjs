@@ -183,10 +183,20 @@ function toCandidateRecord(rawItem, index, runId, ordinal) {
   };
 }
 
+// One host serves every query in a run, so the queries are spaced rather
+// than sent as fast as the previous response arrives. Forty-five queries at
+// this pace add well under a minute to a weekly job with a 30-minute budget,
+// and they stop the run from provoking the rate limit that the adapter would
+// otherwise have to retry its way out of.
+const QUERY_INTERVAL_MS = Number(process.env.HEI_MONITORING_RSS_INTERVAL_MS || 700);
+
 async function fetchQueryGroup({ monitor, queryMetas, findings, errors }) {
   const items = [];
 
-  for (const queryMeta of queryMetas) {
+  for (const [index, queryMeta] of queryMetas.entries()) {
+    if (index > 0 && QUERY_INTERVAL_MS > 0) {
+      await new Promise((resolve) => setTimeout(resolve, QUERY_INTERVAL_MS));
+    }
     const result = await fetchGoogleNewsRss(queryMeta);
     if (result.error) {
       errors.push(`${queryMeta.query}: ${result.error}`);
