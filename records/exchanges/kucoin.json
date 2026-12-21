@@ -10,14 +10,14 @@
     "launch_date": "2017-01-01",
     "death_date": null,
     "country_or_origin": "Seychelles",
-    "summary": "Seychelles-based centralized exchange launched in 2017 and still operating under the KuCoin brand. Its Austrian EU entity, KuCoin EU Exchange GmbH, was prohibited by Austria's FMA from continuing business operations with immediate effect in an emergency decision published on December 7, 2026; the entity challenged the order and said it would comply while the challenge is pending.",
+    "summary": "Centralized exchange launched in 2017 and still operating under the KuCoin brand. Austria's FMA prohibited its Austrian entity, KuCoin EU Exchange GmbH, from continuing business operations with immediate effect in an emergency decision published on December 7, 2026. Separately, Council Regulation (EU) 2026/2846 of December 17, 2026 listed KuCoin (Peken Global Limited) in Annex XLV Part A, bringing the global platform under the Article 5ad transaction ban from December 18, 2026, with transactions necessary to terminate existing relationships permitted until January 7, 2027.",
     "official_url_original": "https://www.kucoin.com/",
     "official_domain_original": "kucoin.com",
     "official_url_status": "live_unverified",
     "archived_url": "https://web.archive.org/web/*/https://www.kucoin.com/",
     "confidence": "high",
-    "notes": "Global KuCoin operation remains active; the December 2026 FMA prohibition applies to KuCoin EU Exchange GmbH, the Austrian MiCA-licensed entity, and is not a global closure. KuCoin EU said the order was issued on November 27, 2026, is not final, does not allege a breach of EU sanctions, and that it has not onboarded new customers or offered trading services since February 4, 2026. A proposed EU-wide transaction ban reported in December 2026 was not adopted at review and is not recorded as an event.",
-    "last_verified_at": "2026-12-11"
+    "notes": "KuCoin remains active; neither December 2026 measure is a global closure, and the two measures name different legal entities. The FMA prohibition applies to KuCoin EU Exchange GmbH, the Austrian MiCA-licensed entity, which said the order was issued on November 27, 2026, is not final, does not allege a breach of EU sanctions, and that it has not onboarded new customers or offered trading services since February 4, 2026. The Annex XLV listing names KuCoin (Peken Global Limited), country of registration Turks and Caicos Islands, and does not name the Austrian entity. It is a transaction ban rather than an asset freeze: it binds the persons and companies Regulation (EU) No 833/2014 covers, and Article 1(31) of Regulation 2026/2846 leaves transactions necessary to terminate an existing relationship possible until January 7, 2027. KuCoin Global said on December 17, 2026 that it rejects the allegation behind the listing, will ask the Council for the grounds and evidence and for a review, and will use the legal remedies available to it. Whether it does so, and with what result, is not established here. The entity record still carries Seychelles as country_or_origin; the regulation's registration country for Peken Global Limited is recorded in the event and is not treated on its own as settling the origin field.",
+    "last_verified_at": "2026-12-21"
   },
   "entity_correction": {
     "entity_id": "hei_ex_000014",
@@ -27,9 +27,9 @@
       "last_verified_at": "2026-04-07"
     },
     "changes": {
-      "summary": "Seychelles-based centralized exchange launched in 2017 and still operating under the KuCoin brand. Its Austrian EU entity, KuCoin EU Exchange GmbH, was prohibited by Austria's FMA from continuing business operations with immediate effect in an emergency decision published on December 7, 2026; the entity challenged the order and said it would comply while the challenge is pending.",
-      "notes": "Global KuCoin operation remains active; the December 2026 FMA prohibition applies to KuCoin EU Exchange GmbH, the Austrian MiCA-licensed entity, and is not a global closure. KuCoin EU said the order was issued on November 27, 2026, is not final, does not allege a breach of EU sanctions, and that it has not onboarded new customers or offered trading services since February 4, 2026. A proposed EU-wide transaction ban reported in December 2026 was not adopted at review and is not recorded as an event.",
-      "last_verified_at": "2026-12-11"
+      "summary": "Centralized exchange launched in 2017 and still operating under the KuCoin brand. Austria's FMA prohibited its Austrian entity, KuCoin EU Exchange GmbH, from continuing business operations with immediate effect in an emergency decision published on December 7, 2026. Separately, Council Regulation (EU) 2026/2846 of December 17, 2026 listed KuCoin (Peken Global Limited) in Annex XLV Part A, bringing the global platform under the Article 5ad transaction ban from December 18, 2026, with transactions necessary to terminate existing relationships permitted until January 7, 2027.",
+      "notes": "KuCoin remains active; neither December 2026 measure is a global closure, and the two measures name different legal entities. The FMA prohibition applies to KuCoin EU Exchange GmbH, the Austrian MiCA-licensed entity, which said the order was issued on November 27, 2026, is not final, does not allege a breach of EU sanctions, and that it has not onboarded new customers or offered trading services since February 4, 2026. The Annex XLV listing names KuCoin (Peken Global Limited), country of registration Turks and Caicos Islands, and does not name the Austrian entity. It is a transaction ban rather than an asset freeze: it binds the persons and companies Regulation (EU) No 833/2014 covers, and Article 1(31) of Regulation 2026/2846 leaves transactions necessary to terminate an existing relationship possible until January 7, 2027. KuCoin Global said on December 17, 2026 that it rejects the allegation behind the listing, will ask the Council for the grounds and evidence and for a review, and will use the legal remedies available to it. Whether it does so, and with what result, is not established here. The entity record still carries Seychelles as country_or_origin; the regulation's registration country for Peken Global Limited is recorded in the event and is not treated on its own as settling the origin field.",
+      "last_verified_at": "2026-12-21"
     }
   },
   "events": [
@@ -88,6 +88,21 @@
       "source_count": 2,
       "sort_order": 4,
       "notes": "Event date is the FMA publication date; the order issuance date (November 27, 2026) and appeal date (December 3, 2026) are from KuCoin EU's statement, with the appeal date also confirmed by the FMA. No expiry date for the prohibition was published at review.",
+      "is_major_event": true
+    },
+    {
+      "id": "hei_ev_26122104",
+      "exchange_id": "hei_ex_000014",
+      "event_type": "regulatory_action",
+      "event_date": "2026-12-17",
+      "title": "EU listed KuCoin (Peken Global Limited) under the Article 5ad transaction ban",
+      "description": "Council Regulation (EU) 2026/2846 of December 17, 2026, part of the EU's 22nd Russia sanctions package, replaced Annex XLV to Regulation (EU) No 833/2014 and listed KuCoin (Peken Global Limited), country of registration Turks and Caicos Islands, in Part A. Part A covers credit and financial institutions and entities providing crypto-asset or payment services established outside the Union that the Council considers significantly frustrating the purpose of the prohibitions in Regulation 833/2014 and Regulation (EU) No 269/2014. The entry's date of entry into force is December 18, 2026, the day after publication, and Article 1(31) leaves transactions necessary for covered persons to terminate their relationship with the entities listed that day possible until January 7, 2027. KuCoin Global responded the same day that it disagrees with the decision, rejects the allegation, had not been told the grounds or shown the evidence, and will ask the Council for both and for a review, using the legal remedies available to it including before the EU courts; it said the measure is a transaction ban and not an asset freeze, that users to whom it applies should withdraw before January 7, 2027, and that it does not apply to other users. On December 18, 2026 Binance announced that it would no longer process transactions involving KuCoin (Peken Global Limited) and the other providers it named, subject to limited exceptions for terminating an existing relationship by January 7, 2027. The listing does not name KuCoin EU Exchange GmbH, whose separate FMA prohibition is recorded in the December 7, 2026 event, and it does not end KuCoin's operation outside the reach of the ban.",
+      "confidence": "high",
+      "impact_level": "high",
+      "event_status_effect": "limited",
+      "source_count": 3,
+      "sort_order": 5,
+      "notes": "Event date is the adoption and Official Journal publication date, following the HTX and EXMO Annex listings in this registry; the entry itself carries December 18, 2026 as its date of entry into force. The annex gives only the name and country of registration, so this record does not extend that wording into a broader legal-identity conclusion. KuCoin Global's statement also says it announced an exit from Russia and Belarus on October 29, 2026; that announcement is not separately recorded here because its own text was not read. Binance's notice says its list is not exhaustive and does not state which of its users the cutoff reaches, so it is recorded as one exchange's stated practice rather than a market-wide one, and its sign-off line reads 2026-11-18 against a 2026-12-18 title. No outcome of the review KuCoin Global said it would seek, and no change to the listing, is established at review on December 21, 2026.",
       "is_major_event": true
     }
   ],
@@ -181,6 +196,51 @@
       "reliability": "high",
       "claim_scope": "event",
       "notes": "Operator statement: order issued November 27, 2026 as a mandate order, formal appeal lodged December 3, 2026, order not final, no alleged breach of EU sanctions, no new customers or trading services since February 4, 2026, and compliance while the appeal is pending."
+    },
+    {
+      "id": "hei_src_26122111",
+      "exchange_id": "hei_ex_000014",
+      "event_id": "hei_ev_26122104",
+      "source_type": "regulatory_notice",
+      "title": "Council Regulation (EU) 2026/2846 of 17 December 2026 amending Regulation (EU) No 833/2014",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2846",
+      "publisher": "Council of the European Union / EUR-Lex",
+      "published_at": "2026-12-17",
+      "archived_url": "https://web.archive.org/web/*/https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2846",
+      "accessed_at": "2026-12-21",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "Primary legal text, read in full for the relevant parts. Annex VIII replaces Annex XLV; Part A lists KuCoin (Peken Global Limited), entry into force 18 December 2026, country of registration Turks and Caicos Islands. Article 1(31) permits transactions necessary to terminate relationships with the 18 December 2026 entries until 7 January 2027, and Article 2 puts the regulation into force the day after publication."
+    },
+    {
+      "id": "hei_src_26122112",
+      "exchange_id": "hei_ex_000014",
+      "event_id": "hei_ev_26122104",
+      "source_type": "official_statement",
+      "title": "KuCoin Global Disagrees With EU Transaction Ban and Will Seek Its Review",
+      "url": "https://www.prnewswire.com/apac/news-releases/kucoin-global-disagrees-with-eu-transaction-ban-and-will-seek-its-review-302970745.html",
+      "publisher": "KuCoin Global (Peken Global Limited) via PR Newswire",
+      "published_at": "2026-12-17",
+      "archived_url": null,
+      "accessed_at": "2026-12-21",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "Operator statement, read in full: rejects the allegation that it is significantly frustrating EU sanctions, says it was not told the grounds or shown the evidence, describes the measure as a transaction ban rather than an asset freeze, tells users to whom the ban applies to withdraw before 7 January 2027, says it will ask the Council for a review and use the available legal remedies including before the EU courts, and limits the release to KuCoin Global, naming KuCoin EU Exchange GmbH as an independent legal entity not included in the sanctions."
+    },
+    {
+      "id": "hei_src_26122113",
+      "exchange_id": "hei_ex_000014",
+      "event_id": "hei_ev_26122104",
+      "source_type": "official_statement",
+      "title": "Important: Transactions with Certain Crypto-Asset Service Providers/Platforms (2026-12-18)",
+      "url": "https://www.binance.com/en/support/announcement/detail/bc7d0069ec434881806e3bdd7582063c",
+      "publisher": "Binance",
+      "published_at": "2026-12-18",
+      "archived_url": null,
+      "accessed_at": "2026-12-21",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "Counterparty exchange notice, read in full: from 2026-12-18 Binance says it will no longer process transactions involving KuCoin (Peken Global Limited) among others, subject to very limited exceptions for terminating an existing relationship by 2027-01-07, with later attempts liable to be held for compliance review. The list is stated to be non-exhaustive, the user scope is not stated, and the sign-off line reads 2026-11-18."
     }
   ]
 }

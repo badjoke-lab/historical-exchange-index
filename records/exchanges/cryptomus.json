@@ -1,1 +1,103 @@
-{"entity":{"id":"hei_ex_000669","slug":"cryptomus","canonical_name":"Cryptomus","aliases":[],"type":"cex","status":"active","death_reason":null,"launch_date":null,"death_date":null,"country_or_origin":"Global","summary":"Global crypto platform whose current services include a spot exchange, crypto markets, wallets, conversion, staking, and payment processing.","official_url_original":"https://cryptomus.com/","official_domain_original":"cryptomus.com","official_url_status":"live_verified","archived_url":"https://web.archive.org/web/*/https://cryptomus.com/","predecessor_id":null,"successor_id":null,"confidence":"high","last_verified_at":"2026-07-08","notes":"The current first-party site exposes a live Spot Exchange, Crypto Markets, trading pairs, fees, market-maker and API links. Exact exchange launch date and a single country of origin are not asserted; the service is recorded with origin bucket Global."},"events":[],"evidence":[{"id":"hei_src_011319","exchange_id":"hei_ex_000669","event_id":null,"source_type":"official_statement","title":"Cryptomus Crypto Payment Gateway and Exchange access","url":"https://cryptomus.com/gateway","publisher":"Cryptomus","published_at":null,"archived_url":"https://web.archive.org/web/*/https://cryptomus.com/gateway","accessed_at":"2026-07-08","reliability":"high","claim_scope":"status","notes":"First-party page advertises Cryptomus Exchange and exposes current Spot Exchange, Crypto Markets, trading-pair, fee, broker, market-maker, and API links."},{"id":"hei_src_011320","exchange_id":"hei_ex_000669","event_id":null,"source_type":"database_reference","title":"Cryptomus exchange discovery entry","url":"https://api.coinpaprika.com/v1/exchanges","publisher":"CoinPaprika","published_at":null,"archived_url":null,"accessed_at":"2026-07-08","reliability":"medium","claim_scope":"entity","notes":"Discovery registry source identifies exchange id `cryptomus`; retained as secondary registry corroboration rather than current-status authority."}]}
+{
+  "entity": {
+    "id": "hei_ex_000669",
+    "slug": "cryptomus",
+    "canonical_name": "Cryptomus",
+    "aliases": [],
+    "type": "cex",
+    "status": "active",
+    "death_reason": null,
+    "launch_date": null,
+    "death_date": null,
+    "country_or_origin": "Global",
+    "summary": "Crypto platform whose services include a spot exchange, crypto markets, wallets, conversion, staking, and payment processing. Council Regulation (EU) 2026/2846 of December 17, 2026 listed Cryptomus (Xeltox Enterprises Limited) in Annex XLV Part A, bringing it under the Article 5ad transaction ban from December 18, 2026, with transactions necessary to terminate existing relationships permitted until January 7, 2027.",
+    "official_url_original": "https://cryptomus.com/",
+    "official_domain_original": "cryptomus.com",
+    "official_url_status": "live_verified",
+    "archived_url": "https://web.archive.org/web/*/https://cryptomus.com/",
+    "predecessor_id": null,
+    "successor_id": null,
+    "confidence": "high",
+    "last_verified_at": "2026-12-21",
+    "notes": "The current first-party site exposes a live Spot Exchange, Crypto Markets, trading pairs, fees, market-maker and API links. Exact exchange launch date and a single country of origin are not asserted; the service is recorded with origin bucket Global, and the regulation's registration country for Xeltox Enterprises Limited is recorded in the event rather than treated as settling that field. The Annex XLV listing is a transaction ban binding the persons and companies Regulation (EU) No 833/2014 covers, not an asset freeze and not a shutdown, so the entity stays active. Heleket appears in the same part of the annex under the same registered company; Heleket is not a separate record in this registry and this change does not create one. No operator statement on the listing was found at review on December 21, 2026, which is a statement about the search and not about whether one exists."
+  },
+  "events": [
+    {
+      "id": "hei_ev_26122105",
+      "exchange_id": "hei_ex_000669",
+      "event_type": "regulatory_action",
+      "event_date": "2026-12-17",
+      "title": "EU listed Cryptomus (Xeltox Enterprises Limited) under the Article 5ad transaction ban",
+      "description": "Council Regulation (EU) 2026/2846 of December 17, 2026, part of the EU's 22nd Russia sanctions package, replaced Annex XLV to Regulation (EU) No 833/2014 and listed Cryptomus (Xeltox Enterprises Limited), country of registration Canada, in Part A, alongside a separate entry for Heleket under the same registered company. Part A covers credit and financial institutions and entities providing crypto-asset or payment services established outside the Union that the Council considers significantly frustrating the purpose of the prohibitions in Regulation 833/2014 and Regulation (EU) No 269/2014. The entry's date of entry into force is December 18, 2026, and Article 1(31) leaves transactions necessary for covered persons to terminate their relationship with the entities listed that day possible until January 7, 2027. On December 18, 2026 Binance announced that it would no longer process transactions involving Cryptomus (Xeltox Enterprises Limited) and the other providers it named, subject to limited exceptions for terminating an existing relationship by January 7, 2027.",
+      "confidence": "high",
+      "impact_level": "high",
+      "event_status_effect": "limited",
+      "source_count": 2,
+      "sort_order": 1,
+      "notes": "This is the first event on this record, which until now carried only entity and status evidence from July 2026. Event date is the adoption and Official Journal publication date, following the HTX and EXMO Annex listings in this registry; the entry itself carries December 18, 2026 as its date of entry into force. The annex gives only the name and country of registration, so this record does not extend that wording into a broader legal-identity conclusion, and it does not treat the listing as evidence about the state of the platform itself. Reporting also refers to an earlier United Kingdom designation of Xeltox Enterprises Ltd; that is not recorded here because the UK Sanctions List entry was not read. Binance's notice says its list is not exhaustive and does not state which of its users the cutoff reaches.",
+      "is_major_event": true
+    }
+  ],
+  "evidence": [
+    {
+      "id": "hei_src_011319",
+      "exchange_id": "hei_ex_000669",
+      "event_id": null,
+      "source_type": "official_statement",
+      "title": "Cryptomus Crypto Payment Gateway and Exchange access",
+      "url": "https://cryptomus.com/gateway",
+      "publisher": "Cryptomus",
+      "published_at": null,
+      "archived_url": "https://web.archive.org/web/*/https://cryptomus.com/gateway",
+      "accessed_at": "2026-07-08",
+      "reliability": "high",
+      "claim_scope": "status",
+      "notes": "First-party page advertises Cryptomus Exchange and exposes current Spot Exchange, Crypto Markets, trading-pair, fee, broker, market-maker, and API links."
+    },
+    {
+      "id": "hei_src_011320",
+      "exchange_id": "hei_ex_000669",
+      "event_id": null,
+      "source_type": "database_reference",
+      "title": "Cryptomus exchange discovery entry",
+      "url": "https://api.coinpaprika.com/v1/exchanges",
+      "publisher": "CoinPaprika",
+      "published_at": null,
+      "archived_url": null,
+      "accessed_at": "2026-07-08",
+      "reliability": "medium",
+      "claim_scope": "entity",
+      "notes": "Discovery registry source identifies exchange id `cryptomus`; retained as secondary registry corroboration rather than current-status authority."
+    },
+    {
+      "id": "hei_src_26122114",
+      "exchange_id": "hei_ex_000669",
+      "event_id": "hei_ev_26122105",
+      "source_type": "regulatory_notice",
+      "title": "Council Regulation (EU) 2026/2846 of 17 December 2026 amending Regulation (EU) No 833/2014",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2846",
+      "publisher": "Council of the European Union / EUR-Lex",
+      "published_at": "2026-12-17",
+      "archived_url": "https://web.archive.org/web/*/https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2846",
+      "accessed_at": "2026-12-21",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "Primary legal text, read in full for the relevant parts. Annex VIII replaces Annex XLV; Part A lists Cryptomus (Xeltox Enterprises Limited) and, separately, Heleket (Xeltox Enterprises Limited), each with entry into force 18 December 2026 and country of registration Canada. Article 1(31) permits transactions necessary to terminate relationships with the 18 December 2026 entries until 7 January 2027."
+    },
+    {
+      "id": "hei_src_26122115",
+      "exchange_id": "hei_ex_000669",
+      "event_id": "hei_ev_26122105",
+      "source_type": "official_statement",
+      "title": "Important: Transactions with Certain Crypto-Asset Service Providers/Platforms (2026-12-18)",
+      "url": "https://www.binance.com/en/support/announcement/detail/bc7d0069ec434881806e3bdd7582063c",
+      "publisher": "Binance",
+      "published_at": "2026-12-18",
+      "archived_url": null,
+      "accessed_at": "2026-12-21",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "Counterparty exchange notice, read in full: from 2026-12-18 Binance says it will no longer process transactions involving Cryptomus (Xeltox Enterprises Limited) among others, subject to very limited exceptions for terminating an existing relationship by 2027-01-07. The list is stated to be non-exhaustive and the user scope is not stated."
+    }
+  ]
+}
