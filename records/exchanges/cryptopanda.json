@@ -3,23 +3,26 @@
     "id": "hei_ex_001151",
     "slug": "cryptopanda",
     "canonical_name": "CryptoPanda",
-    "aliases": ["クリプトパンダ", "CryptoPanda Protocol"],
+    "aliases": [
+      "クリプトパンダ",
+      "CryptoPanda Protocol"
+    ],
     "type": "hybrid",
-    "status": "active",
-    "death_reason": null,
+    "status": "dead",
+    "death_reason": "voluntary_shutdown",
     "launch_date": null,
-    "death_date": null,
+    "death_date": "2026-09-15",
     "country_or_origin": "Global",
-    "summary": "Hybrid cryptocurrency exchange service combining fiat-to-crypto conversion with a self-described Ethereum-based decentralized protocol and peer-to-peer transaction venue. The public service remains active; on 2026-08-25 CryptoPanda terminated its IZAKA-YA partnership and disabled transactions through IZAKA-YA wallet connections while stating that transactions through other wallets remained available.",
+    "summary": "Hybrid cryptocurrency exchange service combining fiat-to-crypto conversion with a self-described Ethereum-based decentralized protocol and peer-to-peer transaction venue. CryptoPanda terminated its IZAKA-YA integration on 2026-08-25, and its 2026-09-14 official notice specified 2026-09-15 as the service-end date.",
     "official_url_original": "https://cryptopanda.app/",
     "official_domain_original": "cryptopanda.app",
-    "official_url_status": "live_verified",
+    "official_url_status": "unknown",
     "archived_url": "https://web.archive.org/web/*/https://cryptopanda.app/",
     "predecessor_id": null,
     "successor_id": null,
     "confidence": "medium",
-    "last_verified_at": "2026-08-27",
-    "notes": "CryptoPanda's current site presents JPY/crypto conversion and self-custody exchange functionality. Its terms identify CryptoPanda Foundation and describe the CryptoPanda Protocol as an Ethereum-based decentralized application used by swappers and liquidity providers, while also describing the platform as a P2P transaction venue. The operator's legal jurisdiction is not independently established, so HEI uses Global rather than inferring a country from the Japanese-facing service. The terms also mention cryptopanda.money in connection with CryptoPanda; HEI does not treat that domain mention as a separate entity. On 2026-08-25 CryptoPanda stated that it ended its partnership with IZAKA-YA after information raising AML-related concerns about IZAKA-YA had been identified, and that IZAKA-YA wallet-connected transactions would no longer be available. HEI records the partnership termination and route-specific service change without treating CryptoPanda as generally unavailable or adopting the underlying AML concern as an independently established finding."
+    "last_verified_at": "2026-12-24",
+    "notes": "The August 2026 review found that CryptoPanda's site presented JPY/crypto conversion and self-custody exchange functionality. Its terms identify CryptoPanda Foundation and describe the CryptoPanda Protocol as an Ethereum-based decentralized application used by swappers and liquidity providers, while also describing the platform as a P2P transaction venue. The operator's legal jurisdiction is not independently established, so HEI uses Global rather than inferring a country from the Japanese-facing service. The terms also mention cryptopanda.money in connection with CryptoPanda; HEI does not treat that domain mention as a separate entity. On 2026-08-25 CryptoPanda stated that it ended its partnership with IZAKA-YA after information raising AML-related concerns about IZAKA-YA had been identified, and that IZAKA-YA wallet-connected transactions would no longer be available. HEI records the partnership termination and route-specific service change as a route-specific change, without adopting the underlying AML concern as an independently established finding. A subsequent official English/Japanese service-end notice dated 2026-09-14, preserved in the 2026-09-15 Internet Archive capture, sets service termination for 2026-09-15 without a regional limitation. The terminal date and voluntary_shutdown classification reflect the operator's announced service termination, not an independent observation of every transaction endpoint or the underlying cause. Customer repayment, recovery, remaining asset access, and any later successor were not verified. The old homepage's present availability is unknown."
   },
   "events": [
     {
@@ -64,6 +67,21 @@
       "sort_order": 3,
       "counterparty_name": "IZAKA-YA",
       "notes": "CryptoPanda cited information raising AML-related concerns about IZAKA-YA as the reason for ending the partnership. HEI records that statement as CryptoPanda's stated rationale, not as an independently established AML finding. The event is route-specific and is not evidence of a CryptoPanda-wide withdrawal or service halt."
+    },
+    {
+      "id": "hei_ev_26122406",
+      "exchange_id": "hei_ex_001151",
+      "event_type": "shutdown_effective",
+      "event_date": "2026-09-15",
+      "title": "CryptoPanda specified September 15 as its service-end date",
+      "description": "CryptoPanda’s September 14 official notice stated that the service would terminate on September 15, 2026.",
+      "confidence": "high",
+      "impact_level": "high",
+      "event_status_effect": "dead",
+      "source_count": 1,
+      "sort_order": 4,
+      "notes": "The preserved official notice is the evidence for the stated terminal date; no region-specific limitation is stated. This records service cessation, not independently verified final account outcomes, insolvency, fraud, or a cause beyond the announced shutdown.",
+      "is_major_event": true
     }
   ],
   "evidence": [
@@ -156,6 +174,21 @@
       "reliability": "high",
       "claim_scope": "event",
       "notes": "First-party notice ending the IZAKA-YA partnership and disabling IZAKA-YA wallet-connected transactions while stating that other-wallet transactions remain available. Its AML-related rationale is recorded as CryptoPanda's statement rather than an independently established finding."
+    },
+    {
+      "id": "hei_src_2612240601",
+      "exchange_id": "hei_ex_001151",
+      "event_id": "hei_ev_26122406",
+      "source_type": "archive_capture",
+      "title": "CryptoPanda service-end notice (archived)",
+      "url": "https://web.archive.org/web/20260915040448/https://cryptopanda.app/service-end-notice/",
+      "publisher": "CryptoPanda Foundation",
+      "published_at": "2026-09-14",
+      "archived_url": "https://web.archive.org/web/20260915040448/https://cryptopanda.app/service-end-notice/",
+      "accessed_at": "2026-12-24",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "Archive capture from September 15 reproduces the official service-end notice, with stated termination date September 15."
     }
   ]
 }

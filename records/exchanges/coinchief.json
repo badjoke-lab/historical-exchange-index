@@ -3,23 +3,28 @@
     "id": "hei_ex_001152",
     "slug": "coinchief",
     "canonical_name": "CoinChief",
-    "aliases": ["Coin Chief", "Coin Chief Tech INC.", "C网"],
+    "aliases": [
+      "Coin Chief",
+      "Coin Chief Tech INC.",
+      "C网",
+      "OmniX"
+    ],
     "type": "cex",
     "status": "active",
     "death_reason": null,
     "launch_date": null,
     "death_date": null,
     "country_or_origin": "Global",
-    "summary": "Centralized digital-asset exchange offering spot, P2P, futures, copy-trading and earn surfaces, with public trading markets and first-party API documentation. In May 2026, GMTech announced preliminary discussions concerning a proposed strategic investment and broader cooperation with Coin Chief Tech INC.; no definitive agreement had been finalized at that time.",
+    "summary": "Centralized digital-asset exchange offering spot, P2P, futures, copy-trading and earn surfaces, with public trading markets and first-party API documentation reported in the earlier review. In May 2026 GMTech announced preliminary investment/cooperation discussions. On 2026-09-21 CoinChief announced a strategic brand upgrade to OmniX.",
     "official_url_original": "https://www.coinchief.live/",
     "official_domain_original": "coinchief.live",
-    "official_url_status": "live_verified",
+    "official_url_status": "unknown",
     "archived_url": "https://web.archive.org/web/*/https://www.coinchief.live/",
     "predecessor_id": null,
     "successor_id": null,
     "confidence": "medium",
-    "last_verified_at": "2026-08-13",
-    "notes": "The current first-party site exposes Spot, USDⓈ-M Futures, Copy Trading, Earn, and Spot/P2P/Futures account and order surfaces, and identifies Coin Chief Tech INC. in its footer. First-party OpenAPI documentation separately exposes spot, margin, contract/futures, account, withdrawal and market-data interfaces. CoinMarketCap currently lists CoinChief as an exchange linked to coinchief.live, but HEI does not independently adopt CoinMarketCap profile claims about founding date, licensing, reserves, security, or jurisdiction. The reviewed sources do not independently establish the operator's legal jurisdiction or an exact launch date, so HEI uses Global and leaves launch_date null. The 2026 GMTech announcement is recorded as preliminary investment/cooperation discussion only and is not treated as an acquisition, merger, completed investment, ownership transfer, or successor relationship. Promotional claims connecting CoinChief to 9D Assets / StaX remain outside this record unless separately verified."
+    "last_verified_at": "2026-12-24",
+    "notes": "The August 2026 review found that the first-party site exposed Spot, USDⓈ-M Futures, Copy Trading, Earn, and Spot/P2P/Futures account and order surfaces, and identifies Coin Chief Tech INC. in its footer. First-party OpenAPI documentation separately exposes spot, margin, contract/futures, account, withdrawal and market-data interfaces. The August 2026 review found that CoinMarketCap listed CoinChief as an exchange linked to coinchief.live, but HEI does not independently adopt CoinMarketCap profile claims about founding date, licensing, reserves, security, or jurisdiction. The reviewed sources do not independently establish the operator's legal jurisdiction or an exact launch date, so HEI uses Global and leaves launch_date null. The 2026 GMTech announcement is recorded as preliminary investment/cooperation discussion only and is not treated as an acquisition, merger, completed investment, ownership transfer, or successor relationship. Promotional claims connecting CoinChief to 9D Assets / StaX remain outside this record unless separately verified. On 2026-09-21 CoinChief's support channel announced an OmniX strategic brand upgrade; the announced OmniX site is omnix.vin. HEI keeps the historical CoinChief record and alias OmniX, without an inferred legal merger, separate successor, asset transfer, or verified transaction continuity. The old domain's current behavior was not established by this review."
   },
   "events": [
     {
@@ -36,6 +41,21 @@
       "sort_order": 1,
       "counterparty_name": "GMTech Inc.",
       "notes": "This is a preliminary-discussion event. HEI does not classify CoinChief as acquired or merged and does not infer that the proposed investment was completed."
+    },
+    {
+      "id": "hei_ev_26122409",
+      "exchange_id": "hei_ex_001152",
+      "event_type": "rebranded",
+      "event_date": "2026-09-21",
+      "title": "CoinChief announced strategic brand upgrade to OmniX",
+      "description": "CoinChief announced a strategic brand upgrade to OmniX. The OmniX website is omnix.vin.",
+      "confidence": "high",
+      "impact_level": "high",
+      "event_status_effect": "none",
+      "source_count": 2,
+      "sort_order": 2,
+      "notes": "This records a first-party announcement of the brand change, not independently verified legal-entity continuity, customer balance migration, transaction availability, or a merger. No new HEI entity is inferred.",
+      "is_major_event": true
     }
   ],
   "evidence": [
@@ -98,6 +118,36 @@
       "reliability": "high",
       "claim_scope": "event",
       "notes": "GMTech-authored press release distributed via ACCESS Newswire and carried by Nasdaq. It states that GMTech intended to make a strategic investment in Coin Chief Tech INC. and had entered cooperation discussions, while explicitly stating that no definitive agreement had been finalized. Primary evidence for the preliminary 2026-05-11 event only."
+    },
+    {
+      "id": "hei_src_2612240901",
+      "exchange_id": "hei_ex_001152",
+      "event_id": "hei_ev_26122409",
+      "source_type": "official_statement",
+      "title": "OmniX official announcement: strategic brand upgrade",
+      "url": "https://coinchief.freshdesk.com/zh-CN/support/solutions/articles/154000262174-omnix-official-announcement-strategic-brand-upgrade-a-new-era-of-the-all-sector-financial-ecosyste",
+      "publisher": "CoinChief",
+      "published_at": "2026-09-21",
+      "archived_url": null,
+      "accessed_at": "2026-12-24",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "First-party brand announcement."
+    },
+    {
+      "id": "hei_src_2612240902",
+      "exchange_id": "hei_ex_001152",
+      "event_id": "hei_ev_26122409",
+      "source_type": "official_statement",
+      "title": "OmniX official website",
+      "url": "https://www.omnix.vin/",
+      "publisher": "OmniX",
+      "published_at": null,
+      "archived_url": null,
+      "accessed_at": "2026-12-24",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "Brand website supporting the announced brand association; not proof of transaction availability."
     }
   ]
 }
