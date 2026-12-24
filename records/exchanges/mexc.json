@@ -16,8 +16,8 @@
     "official_url_status": "live_verified",
     "archived_url": "https://web.archive.org/web/*/https://www.mexc.com/",
     "confidence": "high",
-    "notes": "Official company material and an independent exchange profile support the 2018 operating year and continuing service. Regional offboarding establishes limited status; MEXC stated on November 7 that it continued operating. No global closure or insolvency is established. FinCEN extended the effective date of its November 2026 special measure by 30 days, from December 10, 2026 to January 9, 2027, with all other provisions unchanged; the March 5, 2027 France withdrawal cutoff remains scheduled, not confirmed completed.",
-    "last_verified_at": "2026-12-10"
+    "notes": "Official company material and an independent exchange profile support the 2018 operating year and continuing service. Regional offboarding establishes limited status; MEXC stated on November 7 that it continued operating. No global closure or insolvency is established. FinCEN extended the effective date of its November 2026 special measure by 30 days, from December 10, 2026 to January 9, 2027, with all other provisions unchanged; the March 5, 2027 France withdrawal cutoff remains scheduled, not confirmed completed. Japan's FSA warning dated 2024-11-28 and Kanto Local Finance Bureau warning dated 2025-06-20 concerning crypto-asset derivatives are now recorded as distinct regulatory notices. The 2026-12-04 FinCEN extension was already recorded and has not been duplicated. No completed global closure or all-user withdrawal freeze was established by the new notices.",
+    "last_verified_at": "2026-12-24"
   },
   "entity_correction": {
     "entity_id": "hei_ex_000015",
@@ -31,8 +31,8 @@
     "changes": {
       "summary": "Seychelles-registered centralized cryptocurrency exchange operating since 2018, with spot and derivatives markets. It announced regional service wind-downs in the Netherlands and France in 2026 and faces a FinCEN special measure and Binance counterparty transfer restrictions.",
       "official_url_status": "live_verified",
-      "notes": "Official company material and an independent exchange profile support the 2018 operating year and continuing service. Regional offboarding establishes limited status; MEXC stated on November 7 that it continued operating. No global closure or insolvency is established. FinCEN extended the effective date of its November 2026 special measure by 30 days, from December 10, 2026 to January 9, 2027, with all other provisions unchanged; the March 5, 2027 France withdrawal cutoff remains scheduled, not confirmed completed.",
-      "last_verified_at": "2026-12-10",
+      "notes": "Official company material and an independent exchange profile support the 2018 operating year and continuing service. Regional offboarding establishes limited status; MEXC stated on November 7 that it continued operating. No global closure or insolvency is established. FinCEN extended the effective date of its November 2026 special measure by 30 days, from December 10, 2026 to January 9, 2027, with all other provisions unchanged; the March 5, 2027 France withdrawal cutoff remains scheduled, not confirmed completed. Japan's FSA warning dated 2024-11-28 and Kanto Local Finance Bureau warning dated 2025-06-20 concerning crypto-asset derivatives are now recorded as distinct regulatory notices. The 2026-12-04 FinCEN extension was already recorded and has not been duplicated. No completed global closure or all-user withdrawal freeze was established by the new notices.",
+      "last_verified_at": "2026-12-24",
       "status": "limited"
     }
   },
@@ -173,6 +173,36 @@
       "source_count": 1,
       "sort_order": 9,
       "notes": "The extension changes only the effective date; it does not withdraw the order, establish a global closure, or prove customer asset losses. The January 9, 2027 effective date is scheduled, not yet reached at the December 10, 2026 review.",
+      "is_major_event": true
+    },
+    {
+      "id": "hei_ev_26122410",
+      "exchange_id": "hei_ex_000015",
+      "event_type": "regulatory_action",
+      "event_date": "2024-11-28",
+      "title": "Japan FSA warned concerning MEXC Global",
+      "description": "Japan’s Financial Services Agency published a warning concerning MEXC Global for unregistered crypto-asset exchange business.",
+      "confidence": "high",
+      "impact_level": "high",
+      "event_status_effect": "none",
+      "source_count": 1,
+      "sort_order": 10,
+      "notes": "Regulatory warning only; it is not evidence of insolvency, universally failed withdrawals, or global cessation.",
+      "is_major_event": true
+    },
+    {
+      "id": "hei_ev_26122411",
+      "exchange_id": "hei_ex_000015",
+      "event_type": "regulatory_action",
+      "event_date": "2025-06-20",
+      "title": "Kanto Local Finance Bureau warned concerning MEXC Global",
+      "description": "Japan’s Kanto Local Finance Bureau published a warning concerning MEXC Global and unregistered derivatives-related financial instruments business.",
+      "confidence": "high",
+      "impact_level": "high",
+      "event_status_effect": "none",
+      "source_count": 1,
+      "sort_order": 11,
+      "notes": "Regulatory warning only; it is not evidence of insolvency, universally failed withdrawals, or global cessation.",
       "is_major_event": true
     }
   ],
@@ -491,6 +521,36 @@
       "reliability": "high",
       "claim_scope": "event",
       "notes": "Official publication, 91 FR 80109, document 2026-24887; order dated December 4, 2026, extending the effective date to January 9, 2027 with all other provisions unchanged."
+    },
+    {
+      "id": "hei_src_2612241001",
+      "exchange_id": "hei_ex_000015",
+      "event_id": "hei_ev_26122410",
+      "source_type": "regulatory_notice",
+      "title": "Japan FSA warned concerning MEXC Global",
+      "url": "https://www.fsa.go.jp/policy/virtual_currency02/mexc_global_keikokushiryo.pdf",
+      "publisher": "Financial Services Agency of Japan",
+      "published_at": "2024-11-28",
+      "archived_url": null,
+      "accessed_at": "2026-12-24",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "Primary regulator publication documenting the warning; not proof of customer asset loss."
+    },
+    {
+      "id": "hei_src_2612241101",
+      "exchange_id": "hei_ex_000015",
+      "event_id": "hei_ev_26122411",
+      "source_type": "regulatory_notice",
+      "title": "Kanto Local Finance Bureau warned concerning MEXC Global",
+      "url": "https://lfb.mof.go.jp/kantou/rizai/pagekthp033000337.html",
+      "publisher": "Kanto Local Finance Bureau",
+      "published_at": "2025-06-20",
+      "archived_url": null,
+      "accessed_at": "2026-12-24",
+      "reliability": "high",
+      "claim_scope": "event",
+      "notes": "Primary regulator publication documenting the warning; not proof of customer asset loss."
     }
   ]
 }
